@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "issuer": "agent-notary/1.0",
+  "keys": [
+    {
+      "kid": "notary-2027-01",
+      "alg": "Ed25519",
+      "public_key": "LnLmW84F-vkw4qJBwVqMYrqvvfoLOAAD2a80YvQby48",
+      "created": "2027-01-05T12:00:00Z",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "LnLmW84F-vkw4qJBwVqMYrqvvfoLOAAD2a80YvQby48"
+      }
+    }
+  ]
+}

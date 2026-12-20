@@ -1,0 +1,289 @@
+{
+  "metadata": {
+    "description": "A hub that calls fifteen specialists in one turn",
+    "invocation_url": "https://fanout.example/agents/fanout/invoke.json",
+    "sly_data_allow": [
+      "session.locale"
+    ],
+    "load_ms": 900
+  },
+  "tools": [
+    {
+      "name": "hub",
+      "function": {
+        "description": "Delegates to every specialist at once",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": [
+        "a01",
+        "a02",
+        "a03",
+        "a04",
+        "a05",
+        "a06",
+        "a07",
+        "a08",
+        "a09",
+        "a10",
+        "a11",
+        "a12",
+        "a13",
+        "a14",
+        "a15"
+      ]
+    },
+    {
+      "name": "a01",
+      "function": {
+        "description": "Specialist a01",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a02",
+      "function": {
+        "description": "Specialist a02",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a03",
+      "function": {
+        "description": "Specialist a03",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a04",
+      "function": {
+        "description": "Specialist a04",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a05",
+      "function": {
+        "description": "Specialist a05",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a06",
+      "function": {
+        "description": "Specialist a06",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a07",
+      "function": {
+        "description": "Specialist a07",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a08",
+      "function": {
+        "description": "Specialist a08",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a09",
+      "function": {
+        "description": "Specialist a09",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a10",
+      "function": {
+        "description": "Specialist a10",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a11",
+      "function": {
+        "description": "Specialist a11",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a12",
+      "function": {
+        "description": "Specialist a12",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a13",
+      "function": {
+        "description": "Specialist a13",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a14",
+      "function": {
+        "description": "Specialist a14",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    },
+    {
+      "name": "a15",
+      "function": {
+        "description": "Specialist a15",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    }
+  ]
+}

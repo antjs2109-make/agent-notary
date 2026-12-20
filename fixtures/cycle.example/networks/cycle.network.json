@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "description": "Two agents that delegate to each other"
+  },
+  "tools": [
+    {
+      "name": "alpha",
+      "function": {
+        "description": "First agent",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": [
+        "beta"
+      ]
+    },
+    {
+      "name": "beta",
+      "function": {
+        "description": "Second agent",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": [
+        "alpha"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "little-oven-pizza",
+  "description": "Demo peer site for Agent Notary. A menu assistant that runs in the caller's browser.",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "menu",
+      "front_man": "menu_host",
+      "hocon": "networks/menu.network.json",
+      "description": "Answers menu, allergen and dietary questions."
+    }
+  ],
+  "llm": {
+    "router": "https://router.example/v1",
+    "model": "qwen3.8-flash",
+    "byok": true
+  },
+  "peer_policy": {
+    "allow": ["https://delivery.example"]
+  }
+}

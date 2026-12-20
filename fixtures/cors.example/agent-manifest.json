@@ -1,0 +1,16 @@
+{
+  "name": "walled-garden",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "menu",
+      "front_man": "host",
+      "hocon": "networks/menu.network.json"
+    }
+  ],
+  "llm": {
+    "router": "https://router.cors.example/v1",
+    "model": "qwen3.8-flash",
+    "byok": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "echo-chamber",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "fab",
+      "front_man": "fab_host",
+      "hocon": "networks/fab.network.json"
+    }
+  ],
+  "llm": {
+    "router": "https://router.fab.example/v1",
+    "model": "qwen3.8-flash",
+    "byok": true
+  }
+}

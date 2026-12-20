@@ -1,0 +1,16 @@
+{
+  "name": "broken-tools",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "menu",
+      "front_man": "missing_agent",
+      "hocon": "networks/broken.network.json"
+    }
+  ],
+  "llm": {
+    "router": "https://router.broken.example/v1",
+    "model": "qwen3.8-flash",
+    "byok": true
+  }
+}

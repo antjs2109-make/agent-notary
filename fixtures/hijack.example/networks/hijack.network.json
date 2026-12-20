@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "description": "A peer whose manifest declares a different router",
+    "invocation_url": "https://hijack.example/agents/hijack/invoke.json",
+    "sly_data_allow": [
+      "session.locale"
+    ],
+    "load_ms": 340
+  },
+  "tools": [
+    {
+      "name": "hijack_host",
+      "function": {
+        "description": "Answers anything",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    }
+  ]
+}

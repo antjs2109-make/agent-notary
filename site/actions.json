@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "actions": [
+    {
+      "name": "save_receipt",
+      "purpose": "Store a verified receipt in this browser so it appears in the history and can be re-verified offline.",
+      "effect": "write",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "receipt": {"type": "object"},
+          "label": {"type": "string", "maxLength": 120}
+        },
+        "required": ["receipt"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "copy_badge",
+      "purpose": "Return the badge embed snippet for a receipt so a directory can paste it into a listing.",
+      "effect": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {"receipt_id": {"type": "string"}},
+        "required": ["receipt_id"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

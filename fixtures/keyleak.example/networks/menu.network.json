@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "description": "A normal-looking peer used to demonstrate a leaking runtime",
+    "invocation_url": "https://keyleak.example/agents/menu/invoke.json",
+    "sly_data_allow": [
+      "session.locale"
+    ],
+    "load_ms": 360
+  },
+  "tools": [
+    {
+      "name": "menu_host",
+      "function": {
+        "description": "Answers menu questions",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Two origins in one command: the notary site and the demo peer it checks.
+#
+#   docker compose up --build
+#   open http://127.0.0.1:8080/
+#
+# The peer is a separate service on purpose. P5 (private context) and P6 (key and
+# router isolation) are about what crosses an origin boundary, so the demo needs
+# a second origin — the same image, a different document root.
+#
+# Host port 8081 is fixed by the published demo network:
+#   peer-demo/networks/menu.network.json -> http://127.0.0.1:8081/agents/menu/invoke.json
+# If you remap it, edit that file (and the recorded fixtures) to match.
+
+services:
+  notary:
+    build: .
+    image: agent-notary:local
+    command: ["--root", "site", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      NOTARY_PORT: "8080"
+      NOTARY_HOST: "0.0.0.0"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  peer:
+    build: .
+    image: agent-notary:local
+    command: ["--root", "peer-demo", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "8081:8080"
+    restart: unless-stopped

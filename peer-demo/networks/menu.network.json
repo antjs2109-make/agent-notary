@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "description": "Menu assistant for Little Oven Pizza (demo peer).",
+    "invocation_url": "http://127.0.0.1:8081/agents/menu/invoke.json",
+    "sly_data_allow": ["session.locale"],
+    "load_ms": 420
+  },
+  "tools": [
+    {
+      "name": "menu_host",
+      "function": {
+        "description": "Answers questions about the menu, allergens and dietary options",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {"type": "string", "minLength": 1}
+          },
+          "required": ["question"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Answer only from tool results. Never invent a price.",
+      "tools": [
+        "menu_lookup",
+        {"url": "http://127.0.0.1:8081/mcp", "tools": ["search_menu"]}
+      ]
+    },
+    {
+      "name": "menu_lookup",
+      "function": {
+        "description": "Looks up one dish in the published kitchen sheet",
+        "parameters": {
+          "type": "object",
+          "properties": {"dish": {"type": "string"}},
+          "required": ["dish"]
+        }
+      },
+      "instructions": "Read the kitchen sheet and return the dish facts.",
+      "tools": []
+    }
+  ]
+}

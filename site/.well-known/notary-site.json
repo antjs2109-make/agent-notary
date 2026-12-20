@@ -1,0 +1,6 @@
+{
+  "name": "Agent Notary",
+  "short": "Agent Notary — conformance checks and signed receipts for agentic websites",
+  "version": "0.4.0",
+  "spec": "worldwide-agentic-web-mvp/0.3"
+}

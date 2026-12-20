@@ -1,0 +1,11 @@
+{
+  "name": "loop-demo",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "cycle",
+      "front_man": "alpha",
+      "hocon": "networks/cycle.network.json"
+    }
+  ]
+}

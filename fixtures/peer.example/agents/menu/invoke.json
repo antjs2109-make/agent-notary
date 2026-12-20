@@ -1,0 +1,10 @@
+{
+  "network": "menu",
+  "answer": "Vegetarian options: margherita, ortolana. Gluten-free base on request.",
+  "lane": "delegated",
+  "received": [
+    {
+      "question": "conformance probe"
+    }
+  ]
+}

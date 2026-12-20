@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Notary — conformance checks for agentic websites</title>
+<meta name="description" content="Agent Notary runs seven conformance probes against a peer agent site in your browser, with your consent, and issues a signed receipt that anyone can verify offline.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="brand"><span class="mark" aria-hidden="true"></span> Agent Notary</div>
+  <div class="header-meta">
+    <span class="pill" id="spec-pill">MVP profile 0.3</span>
+    <span class="pill" id="runtime-pill" data-state="pending">runtime: checking…</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>The agentic web can find other agents.<br>It cannot yet check them.</h1>
+    <p class="lede">
+      A directory lists a peer; nothing tells you whether its network resolves, whether its schemas are valid,
+      whether it will leak the private context you send, or whether it reports a partial failure as success.
+      Agent Notary runs seven bounded probes in <em>your</em> browser, with your consent, and issues a signed
+      receipt that anyone can verify offline. Receipts expire in 24 hours, because a check describes a moment.
+    </p>
+    <form id="check-form" class="check-form" novalidate>
+      <label for="peer-url">Peer site base URL</label>
+      <div class="field-row">
+        <input id="peer-url" name="peer" type="url" autocomplete="off" spellcheck="false" value="https://peer.example" aria-describedby="demo-note">
+        <label class="sr-only" for="network-name">Network name</label>
+        <input id="network-name" name="network" type="text" value="menu" spellcheck="false" aria-label="Network name">
+        <button type="submit" class="primary">Run checks</button>
+      </div>
+      <p class="hint" id="demo-note">Offline demonstration: every peer below is a recorded response, so nothing leaves this page and no key is used.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="scenarios-title">
+    <h2 id="scenarios-title">Recorded peers</h2>
+    <div class="scenario-list" id="scenario-list" role="group" aria-label="Recorded peers"></div>
+  </section>
+
+  <section class="panel" id="run" hidden aria-labelledby="progress-title">
+    <h2 id="progress-title">Probe run</h2>
+    <div class="budget">
+      <span>remote calls <strong id="budget-remote">0</strong>/<span id="budget-remote-limit">6</span></span>
+      <span>agent calls <strong id="budget-agents">0</strong>/<span id="budget-agents-limit">12</span></span>
+      <span>elapsed <strong id="budget-elapsed">0 ms</strong></span>
+      <span>depth limit <strong id="budget-depth">3</strong></span>
+    </div>
+    <div class="progress-track" role="presentation"><div class="progress-bar" id="progress-bar"></div></div>
+    <p class="sr-only" id="progress-status" aria-live="polite"></p>
+    <ul class="probe-list" id="probe-list"></ul>
+  </section>
+
+  <section class="panel" id="result" hidden aria-labelledby="result-title">
+    <h2 id="result-title">Receipt</h2>
+    <div id="result-body"></div>
+  </section>
+
+  <section class="panel" id="history" aria-labelledby="history-title">
+    <h2 id="history-title">Receipts kept in this browser</h2>
+    <div id="history-body"><p class="empty">No receipts yet. Run a check and choose “Keep this receipt”.</p></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>What a receipt is not.</strong> This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.</p>
+  <p>Agent Notary is a prototype for the Open Agentic Web Challenge. Network definitions and instructions are public by design; the checks and the receipt format are published so another tool can issue and verify the same receipt.</p>
+</footer>
+
+<dialog id="consent" aria-labelledby="consent-title">
+  <h2 id="consent-title">Allow this contact?</h2>
+  <p>Agent Notary is about to contact another origin from this page. Nothing is fetched until you allow it, and the approval lasts for this origin until you reload.</p>
+  <table class="consent-table">
+    <tr><th scope="row">Origin</th><td class="mono" id="consent-origin">—</td></tr>
+    <tr><th scope="row">Purpose</th><td id="consent-purpose">—</td></tr>
+    <tr><th scope="row">Sends</th><td id="consent-fields">—</td></tr>
+  </table>
+  <form method="dialog" class="dialog-actions">
+    <button value="deny" id="consent-deny" class="ghost">Do not contact</button>
+    <button value="approve" id="consent-approve" class="primary">Allow and run checks</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

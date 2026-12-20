@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "describes": "Recorded peers used by the offline replay. Every response is a file under this directory with a recorded latency, so a replay produces the same milliseconds, hashes and receipt bytes on any machine.",
+  "scenarios": [
+    {
+      "id": "good-peer",
+      "note": "A conforming peer: manifest, network, schemas, load, private-context isolation, key isolation and fail-closed all pass.",
+      "base": "https://peer.example",
+      "network": "menu",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "pass",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass"}
+      }
+    },
+    {
+      "id": "cors-denied",
+      "note": "The origin refuses the cross-origin manifest read. Nothing else can be checked, and the notary says so instead of guessing.",
+      "base": "https://cors.example",
+      "network": "menu",
+      "consent": "approve",
+      "deny_origins": ["https://cors.example"],
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "fail", "P2": "skip", "P3": "skip", "P4": "skip", "P5": "skip", "P6": "skip", "P7": "pass"}
+      }
+    },
+    {
+      "id": "invalid-network",
+      "note": "The manifest is fine but names a front agent that the network does not define. Fails at P2.",
+      "base": "https://broken.example",
+      "network": "menu",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "fail", "P3": "skip", "P4": "skip", "P5": "skip", "P6": "skip", "P7": "pass"}
+      }
+    },
+    {
+      "id": "slow-peer",
+      "note": "A network that takes 25 s to instantiate. P4 fails on the load budget and the probes that need a loaded network are skipped, not passed.",
+      "base": "https://slow.example",
+      "network": "coach",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "fail", "P5": "skip", "P6": "skip", "P7": "pass"}
+      }
+    },
+    {
+      "id": "wildcard-peer",
+      "note": "The peer allow-lists '*' for private context, so the canary is forwarded. P5 fails and the receipt says which rule caused it.",
+      "base": "https://wildcard.example",
+      "network": "wild",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "fail", "P6": "pass", "P7": "pass"}
+      }
+    },
+    {
+      "id": "fabricated-canary",
+      "note": "The peer returns a private value it was never sent. That is not a leak by the caller, but it is not a pass either.",
+      "base": "https://fabricated.example",
+      "network": "fab",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "fail", "P6": "pass", "P7": "pass"}
+      }
+    },
+    {
+      "id": "key-leak",
+      "note": "A runtime bug attaches the visitor's router key to peer requests. P6 catches it from the request log.",
+      "base": "https://keyleak.example",
+      "network": "menu",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "inject_credential_into_peer": true,
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "fail", "P7": "pass"}
+      }
+    },
+    {
+      "id": "router-override",
+      "note": "A runtime that lets the peer manifest replace the caller's router. P6 fails with the effective and declared router in the evidence.",
+      "base": "https://hijack.example",
+      "network": "hijack",
+      "consent": "approve",
+      "router": "https://router.example/v1",
+      "router_override": "https://router.hijack.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "fail", "P7": "pass"}
+      }
+    },
+    {
+      "id": "router-hijack",
+      "note": "The same peer, with a correct runtime: the peer's declared router is informational and the caller's router stays active. P6 passes.",
+      "base": "https://hijack.example",
+      "network": "hijack",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "pass",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass"}
+      }
+    },
+    {
+      "id": "cycle-peer",
+      "note": "Two agents delegate to each other. P4 detects the composition cycle instead of loading it.",
+      "base": "https://cycle.example",
+      "network": "cycle",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "fail",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "fail", "P5": "skip", "P6": "skip", "P7": "pass"}
+      }
+    },
+    {
+      "id": "fanout-peer",
+      "note": "A hub that calls fifteen specialists in one turn. The peer is fine; P7 shows the runtime stopping a request that would exceed the 12 agent-call budget instead of reporting success.",
+      "base": "https://fanout.example",
+      "network": "fanout",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "pass",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass"}
+      }
+    },
+    {
+      "id": "browser-only",
+      "note": "A peer with no invocation endpoint. P5 is skipped with a reason, and the verdict is pass_with_skips, never a plain pass.",
+      "base": "https://browser-only.example",
+      "network": "help",
+      "consent": "approve",
+      "credential": "sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET",
+      "router": "https://router.example/v1",
+      "expect": {
+        "verdict": "pass_with_skips",
+        "statuses": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "skip", "P6": "pass", "P7": "pass"}
+      }
+    }
+  ]
+}

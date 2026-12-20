@@ -1,0 +1,16 @@
+{
+  "name": "fanout-demo",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "fanout",
+      "front_man": "hub",
+      "hocon": "networks/fanout.network.json"
+    }
+  ],
+  "llm": {
+    "router": "https://router.fanout.example/v1",
+    "model": "qwen3.8-flash",
+    "byok": true
+  }
+}

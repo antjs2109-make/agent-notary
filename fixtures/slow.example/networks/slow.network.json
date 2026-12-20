@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "description": "A network that takes far too long to instantiate",
+    "invocation_url": "https://slow.example/agents/coach/invoke.json",
+    "sly_data_allow": [
+      "session.locale"
+    ],
+    "load_ms": 25000
+  },
+  "tools": [
+    {
+      "name": "coach_host",
+      "function": {
+        "description": "Answers training questions",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    }
+  ]
+}

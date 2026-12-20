@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "description": "A network whose front agent is not defined"
+  },
+  "tools": [
+    {
+      "name": "menu_host",
+      "function": {
+        "description": "Answers menu questions",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    }
+  ]
+}

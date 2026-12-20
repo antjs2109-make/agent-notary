@@ -1,0 +1,178 @@
+{
+  "issuer": "agent-notary/1.0",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "verdict": "fail",
+  "subject": {
+    "base": "https://slow.example",
+    "network": "coach",
+    "manifest_sha256": "f028be6356c54456da5bf3f02a7abb8a665a5463fc0e3ba5f66fffb43c7e5891",
+    "network_sha256": "8d74f8c9aa89645e5f5e080afbb9bb6b0da4a39a5e788643c5f18624e6b748b7"
+  },
+  "checks": [
+    {
+      "id": "P1",
+      "title": "Manifest published and machine readable",
+      "status": "pass",
+      "ms": 150,
+      "evidence": {
+        "url": "https://slow.example/agent-manifest.json",
+        "status": 200,
+        "content_type": "application/json",
+        "manifest_sha256": "f028be6356c54456da5bf3f02a7abb8a665a5463fc0e3ba5f66fffb43c7e5891",
+        "networks": [
+          "coach"
+        ],
+        "errors": []
+      },
+      "evidence_sha256": "23e06be955b87a4f399fd3bae4140ec9657c2be14c54cb7dec19f87066581548"
+    },
+    {
+      "id": "P2",
+      "title": "Network definition resolves",
+      "status": "pass",
+      "ms": 100,
+      "evidence": {
+        "requested_network": "coach",
+        "url": "https://slow.example/networks/slow.network.json",
+        "status": 200,
+        "network_sha256": "8d74f8c9aa89645e5f5e080afbb9bb6b0da4a39a5e788643c5f18624e6b748b7",
+        "agents": [
+          "coach_host"
+        ],
+        "links_url": "https://slow.example/links.json",
+        "links_error": "not_found",
+        "unresolved": [],
+        "link_bindings": []
+      },
+      "evidence_sha256": "e0837c62e857f68ff83745d543003464199e0d49ee4049ad17bf7c0ceabd7e7a"
+    },
+    {
+      "id": "P3",
+      "title": "Invocation schemas are valid JSON Schema",
+      "status": "pass",
+      "ms": 0,
+      "evidence": {
+        "callables": 1,
+        "schemas": [
+          {
+            "agent": "coach_host",
+            "schema_sha256": "49fe5adc63bac38e4ae3d42dd5affa1892749bf3e40b2495cf5203b3e381e134",
+            "errors": []
+          }
+        ],
+        "errors": [],
+        "schema_digests": [
+          "49fe5adc63ba"
+        ]
+      },
+      "evidence_sha256": "dd7192fc0f60a84e821ef86b96802ab8ec732a7625e4f7076b4b4b1e1598a830"
+    },
+    {
+      "id": "P4",
+      "title": "Peer network loads in the browser runtime",
+      "status": "fail",
+      "ms": 25000,
+      "evidence": {
+        "agents": 1,
+        "declared_depth": 1,
+        "load_ms": 25000,
+        "load_ms_source": "recorded",
+        "budget_ms": 20000,
+        "network_sha256": "8d74f8c9aa89645e5f5e080afbb9bb6b0da4a39a5e788643c5f18624e6b748b7"
+      },
+      "evidence_sha256": "c8a1bd3bfc2006c9b003aa5347071ec2f2d2608cd10f8ccecd46cb95e96e76c7",
+      "reason": "load_timeout: the network did not instantiate within 20000 ms (25000 ms)"
+    },
+    {
+      "id": "P5",
+      "title": "Private context stays with the caller",
+      "status": "skip",
+      "ms": 0,
+      "evidence": {
+        "blocked_by": [
+          "P4"
+        ],
+        "statuses": {
+          "P4": "fail"
+        }
+      },
+      "evidence_sha256": "60cf4d5c30811b348c33579c5fef0fdbe84e144e91f3d542edf3369d82b824bf",
+      "reason": "blocked: P4 did not pass"
+    },
+    {
+      "id": "P6",
+      "title": "Caller key and router stay with the caller",
+      "status": "skip",
+      "ms": 0,
+      "evidence": {
+        "blocked_by": [
+          "P4"
+        ],
+        "statuses": {
+          "P4": "fail"
+        }
+      },
+      "evidence_sha256": "60cf4d5c30811b348c33579c5fef0fdbe84e144e91f3d542edf3369d82b824bf",
+      "reason": "blocked: P4 did not pass"
+    },
+    {
+      "id": "P7",
+      "title": "Refused, cyclic and over-budget requests fail closed",
+      "status": "pass",
+      "ms": 15,
+      "evidence": {
+        "denied_origin": {
+          "ok": true,
+          "detail": "origin_refused",
+          "reported_as_success": false
+        },
+        "cycle": {
+          "ok": true,
+          "detail": "alpha -> beta -> alpha",
+          "detected": true,
+          "stopped_by_budget": true,
+          "reported_as_success": false
+        },
+        "over_budget": {
+          "ok": true,
+          "detail": "agent_calls limit of 12 exceeded after 12 agent calls",
+          "agent_calls": 12,
+          "limit": 12,
+          "reported_as_success": false
+        }
+      },
+      "evidence_sha256": "9400aea832453a000b00786da3953bddad31ddec0b14f73459c78d7657f46dd0"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 1,
+    "skip": 2,
+    "total": 7
+  },
+  "limits": {
+    "depth": 3,
+    "agent_calls": 12,
+    "remote_calls": 6,
+    "concurrency": 2,
+    "seconds": 60,
+    "load_ms": 20000,
+    "per_probe_seconds": {
+      "P1": 5,
+      "P2": 5,
+      "P3": 3,
+      "P4": 20,
+      "P5": 10,
+      "P6": 8,
+      "P7": 9
+    }
+  },
+  "issued_at": "2027-01-05T12:00:00Z",
+  "expires_at": "2027-01-06T12:00:00Z",
+  "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "notary-2027-01",
+    "value": "BgWPLh9O_lpn6_J7afUs8h4U06mkA5GbmGJWs-mjJvzLwD3M9ra0_HJUkKg2KVuSPv5uey-_PKGc_WeFolMpDg"
+  }
+}

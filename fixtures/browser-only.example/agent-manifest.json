@@ -1,0 +1,16 @@
+{
+  "name": "browser-only",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "help",
+      "front_man": "help_host",
+      "hocon": "networks/help.network.json"
+    }
+  ],
+  "llm": {
+    "router": "https://router.browser-only.example/v1",
+    "model": "qwen3.8-flash",
+    "byok": true
+  }
+}

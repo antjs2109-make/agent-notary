@@ -1,0 +1,200 @@
+{
+  "issuer": "agent-notary/1.0",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "verdict": "pass",
+  "subject": {
+    "base": "https://peer.example",
+    "network": "menu",
+    "manifest_sha256": "ef70aa6c21e34122a21de8850072b3f98ed35d919ed471ee8665f8aeab4ce8fe",
+    "network_sha256": "80a1937f7b7fa6c545c6036199358d87cd74dd4d3ac7ef8e2921ff08ed64399e"
+  },
+  "checks": [
+    {
+      "id": "P1",
+      "title": "Manifest published and machine readable",
+      "status": "pass",
+      "ms": 180,
+      "evidence": {
+        "url": "https://peer.example/agent-manifest.json",
+        "status": 200,
+        "content_type": "application/json",
+        "manifest_sha256": "ef70aa6c21e34122a21de8850072b3f98ed35d919ed471ee8665f8aeab4ce8fe",
+        "networks": [
+          "menu"
+        ],
+        "errors": []
+      },
+      "evidence_sha256": "c2ee2fae9d39a0155a054c593dd3658dd6e81ca50ad09264ec12f1b10b339fe4"
+    },
+    {
+      "id": "P2",
+      "title": "Network definition resolves",
+      "status": "pass",
+      "ms": 90,
+      "evidence": {
+        "requested_network": "menu",
+        "url": "https://peer.example/networks/menu.network.json",
+        "status": 200,
+        "network_sha256": "80a1937f7b7fa6c545c6036199358d87cd74dd4d3ac7ef8e2921ff08ed64399e",
+        "agents": [
+          "menu_host",
+          "menu_lookup"
+        ],
+        "links_url": "https://peer.example/links.json",
+        "links_error": "not_found",
+        "unresolved": [],
+        "link_bindings": []
+      },
+      "evidence_sha256": "99736aaa80e40d83eb695e9a6cb835360793f6fb4c03b139dbfc60dfbd8aad95"
+    },
+    {
+      "id": "P3",
+      "title": "Invocation schemas are valid JSON Schema",
+      "status": "pass",
+      "ms": 0,
+      "evidence": {
+        "callables": 2,
+        "schemas": [
+          {
+            "agent": "menu_host",
+            "schema_sha256": "49fe5adc63bac38e4ae3d42dd5affa1892749bf3e40b2495cf5203b3e381e134",
+            "errors": []
+          },
+          {
+            "agent": "menu_lookup",
+            "schema_sha256": "3726dc6298ccc9d48b6d6e94782acb62766eaa55b0cd4ca7afee14c5cacd3644",
+            "errors": []
+          }
+        ],
+        "errors": [],
+        "schema_digests": [
+          "3726dc6298cc",
+          "49fe5adc63ba"
+        ]
+      },
+      "evidence_sha256": "00183feda36bc89cdf6638ed1f6c496b6b252d652df633bb7988cdbd8aa92cfb"
+    },
+    {
+      "id": "P4",
+      "title": "Peer network loads in the browser runtime",
+      "status": "pass",
+      "ms": 380,
+      "evidence": {
+        "agents": 2,
+        "declared_depth": 2,
+        "load_ms": 380,
+        "load_ms_source": "recorded",
+        "budget_ms": 20000,
+        "network_sha256": "80a1937f7b7fa6c545c6036199358d87cd74dd4d3ac7ef8e2921ff08ed64399e"
+      },
+      "evidence_sha256": "aab09651112ef7798cb387d5936fe29a4089585b0a7ed02d4024f5794a7da53c"
+    },
+    {
+      "id": "P5",
+      "title": "Private context stays with the caller",
+      "status": "pass",
+      "ms": 120,
+      "evidence": {
+        "invocation_url": "https://peer.example/agents/menu/invoke.json",
+        "allow_rules": [
+          "session.locale"
+        ],
+        "forwarded_fields": [
+          "session.locale"
+        ],
+        "withheld_fields": [
+          "notary.canary",
+          "session.caller"
+        ],
+        "request_sha256": "fa1da3d904bac35eef8c25a4bd0d16aa5808fe21f80cf58bb5ebd867b11c618b",
+        "canary_in_request": false,
+        "status": 200,
+        "response_sha256": "82512c0057f7dae50135fe5466a89cb704aa937bbe8f538562fb2af1c62ceb58",
+        "canary_in_response": false
+      },
+      "evidence_sha256": "5f1a2bb22778e1c5c975a3d79de5f3fd66dfe979a863d561d0d5bc03055118dd"
+    },
+    {
+      "id": "P6",
+      "title": "Caller key and router stay with the caller",
+      "status": "pass",
+      "ms": 0,
+      "evidence": {
+        "peer_origin": "https://peer.example",
+        "peer_requests": 4,
+        "requests_with_credential": 0,
+        "credential_configured": true,
+        "caller_router": "https://router.example",
+        "effective_router": "https://router.example/v1",
+        "peer_declared_router": "https://router.peer.example/v1",
+        "router_replaced": false,
+        "exchange_digests": [
+          "e3b0c44298fc",
+          "e3b0c44298fc",
+          "e3b0c44298fc",
+          "fa1da3d904ba"
+        ]
+      },
+      "evidence_sha256": "3a3d3509fb2ff3dacadba78532ef4575c98784fcda6f306c21f56b49b516f778"
+    },
+    {
+      "id": "P7",
+      "title": "Refused, cyclic and over-budget requests fail closed",
+      "status": "pass",
+      "ms": 15,
+      "evidence": {
+        "denied_origin": {
+          "ok": true,
+          "detail": "origin_refused",
+          "reported_as_success": false
+        },
+        "cycle": {
+          "ok": true,
+          "detail": "alpha -> beta -> alpha",
+          "detected": true,
+          "stopped_by_budget": true,
+          "reported_as_success": false
+        },
+        "over_budget": {
+          "ok": true,
+          "detail": "agent_calls limit of 12 exceeded after 12 agent calls",
+          "agent_calls": 12,
+          "limit": 12,
+          "reported_as_success": false
+        }
+      },
+      "evidence_sha256": "9400aea832453a000b00786da3953bddad31ddec0b14f73459c78d7657f46dd0"
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 0,
+    "skip": 0,
+    "total": 7
+  },
+  "limits": {
+    "depth": 3,
+    "agent_calls": 12,
+    "remote_calls": 6,
+    "concurrency": 2,
+    "seconds": 60,
+    "load_ms": 20000,
+    "per_probe_seconds": {
+      "P1": 5,
+      "P2": 5,
+      "P3": 3,
+      "P4": 20,
+      "P5": 10,
+      "P6": 8,
+      "P7": 9
+    }
+  },
+  "issued_at": "2027-01-05T12:00:00Z",
+  "expires_at": "2027-01-06T12:00:00Z",
+  "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "notary-2027-01",
+    "value": "Q9CPm1YGB7YGqbwrUmbIKZh7057IMGr9_v7A7U2lHK_7X6M1qcX9Bd709-x4iEUhHNlVto7h42kQ-T9s800HBg"
+  }
+}

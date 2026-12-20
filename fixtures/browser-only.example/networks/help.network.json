@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "description": "A peer that runs entirely in the caller's browser",
+    "sly_data_allow": [
+      "session.locale"
+    ],
+    "load_ms": 260
+  },
+  "tools": [
+    {
+      "name": "help_host",
+      "function": {
+        "description": "Answers help questions",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": [
+        "help_articles"
+      ]
+    },
+    {
+      "name": "help_articles",
+      "function": {
+        "description": "Searches the published help centre",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "q"
+          ]
+        }
+      },
+      "instructions": "Answer from tool results only.",
+      "tools": []
+    }
+  ]
+}
