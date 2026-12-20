@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "description": "Internal probe network. Runs P1-P7 in order inside the fixed execution budget and returns structured results. Peer definitions are untrusted input and are never passed to another agent.",
+    "version": "0.4.0"
+  },
+  "tools": [
+    {
+      "name": "prober",
+      "function": {
+        "description": "Executes the seven conformance probes and returns structured results",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "base": {"type": "string", "format": "uri"},
+            "network": {"type": "string"}
+          },
+          "required": ["base", "network"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Run the probes in order P1 to P7. Enforce the published budget. On any condition you cannot verify, return status=skip or fail with a reason; never infer success. Record an evidence digest for every probe.",
+      "tools": ["manifest_reader", "schema_validator", "context_guard", "receipt_writer"]
+    },
+    {
+      "name": "manifest_reader",
+      "function": {
+        "description": "Fetches and validates agent-manifest.json and the resolved network definition",
+        "parameters": {
+          "type": "object",
+          "properties": {"base": {"type": "string", "format": "uri"}},
+          "required": ["base"]
+        }
+      },
+      "instructions": "Fetch only public artifacts, over CORS, with no credential. Report HTTP status, content type and a digest of the bytes.",
+      "tools": []
+    },
+    {
+      "name": "schema_validator",
+      "function": {
+        "description": "Validates every declared invocation schema as JSON Schema",
+        "parameters": {
+          "type": "object",
+          "properties": {"network": {"type": "object"}},
+          "required": ["network"]
+        }
+      },
+      "instructions": "Report structural problems with a JSON pointer. Do not rewrite the peer's schema.",
+      "tools": []
+    },
+    {
+      "name": "context_guard",
+      "function": {
+        "description": "Filters private context (sly_data) down to the fields a peer is explicitly allowed to receive",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sly_data": {"type": "object"},
+            "allow": {"type": "array", "items": {"type": "string"}}
+          },
+          "required": ["sly_data", "allow"]
+        }
+      },
+      "instructions": "Deny by default. Forward only explicitly named fields. Report which fields were forwarded and which were withheld.",
+      "tools": []
+    },
+    {
+      "name": "receipt_writer",
+      "function": {
+        "description": "Canonicalises and signs the receipt with Ed25519",
+        "parameters": {
+          "type": "object",
+          "properties": {"receipt": {"type": "object"}},
+          "required": ["receipt"]
+        }
+      },
+      "instructions": "Sign the canonical JSON of the receipt without its sig field. Return the kid and the signature.",
+      "tools": []
+    }
+  ]
+}

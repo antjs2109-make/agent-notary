@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "description": "Front agent of Agent Notary. Verifies one peer agent site on request and returns a short-lived signed receipt.",
+    "version": "0.4.0"
+  },
+  "tools": [
+    {
+      "name": "notary",
+      "function": {
+        "description": "Verifies a peer agent site and returns a signed conformance receipt",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "string",
+              "format": "uri",
+              "description": "The peer site base URL, for example https://peer.example"
+            },
+            "network": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The published network name to check"
+            }
+          },
+          "required": ["base", "network"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Ask for the peer base URL and network name. Before any contact with another origin, state the origin, the purpose and the fields to be sent, and require approval. Then delegate to prober. Never describe a check as passed unless the prober returned status=pass, and never describe a skipped check as passed.",
+      "tools": [
+        "prober",
+        {
+          "url": "https://mcp.notary.example/mcp",
+          "tools": ["validate_json_schema", "canonical_sha256"]
+        }
+      ]
+    }
+  ]
+}

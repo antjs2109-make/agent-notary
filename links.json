@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "notary": {
+      "prober": "https://notary.example/probe-runner",
+      "demo-peer": "https://peer.example/agents/menu"
+    }
+  }
+}

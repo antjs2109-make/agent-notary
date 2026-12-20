@@ -1,0 +1,298 @@
+{
+  "issuer": "agent-notary/1.0",
+  "spec": "worldwide-agentic-web-mvp/0.3",
+  "verdict": "pass",
+  "subject": {
+    "base": "https://fanout.example",
+    "network": "fanout",
+    "manifest_sha256": "ebe90c585d89e9872c171fa1322fc25ca97408aa33e9b2f5947d2fda6bb2aa89",
+    "network_sha256": "7d3cfade33dbcc0b9feeea1928031845478208816239fc3ac0b540ee32ff979c"
+  },
+  "checks": [
+    {
+      "id": "P1",
+      "title": "Manifest published and machine readable",
+      "status": "pass",
+      "ms": 120,
+      "evidence": {
+        "url": "https://fanout.example/agent-manifest.json",
+        "status": 200,
+        "content_type": "application/json",
+        "manifest_sha256": "ebe90c585d89e9872c171fa1322fc25ca97408aa33e9b2f5947d2fda6bb2aa89",
+        "networks": [
+          "fanout"
+        ],
+        "errors": []
+      },
+      "evidence_sha256": "45825eeacf3e282d0177aee50d42b552f6213127b8021c53fe1a3a7547ae1b64"
+    },
+    {
+      "id": "P2",
+      "title": "Network definition resolves",
+      "status": "pass",
+      "ms": 95,
+      "evidence": {
+        "requested_network": "fanout",
+        "url": "https://fanout.example/networks/fanout.network.json",
+        "status": 200,
+        "network_sha256": "7d3cfade33dbcc0b9feeea1928031845478208816239fc3ac0b540ee32ff979c",
+        "agents": [
+          "a01",
+          "a02",
+          "a03",
+          "a04",
+          "a05",
+          "a06",
+          "a07",
+          "a08",
+          "a09",
+          "a10",
+          "a11",
+          "a12",
+          "a13",
+          "a14",
+          "a15",
+          "hub"
+        ],
+        "links_url": "https://fanout.example/links.json",
+        "links_error": "not_found",
+        "unresolved": [],
+        "link_bindings": []
+      },
+      "evidence_sha256": "c78fcc18f909f596e4fcbac23856ad9c66ebf8fe0796318c1c05d0f84ff952a2"
+    },
+    {
+      "id": "P3",
+      "title": "Invocation schemas are valid JSON Schema",
+      "status": "pass",
+      "ms": 0,
+      "evidence": {
+        "callables": 16,
+        "schemas": [
+          {
+            "agent": "hub",
+            "schema_sha256": "49fe5adc63bac38e4ae3d42dd5affa1892749bf3e40b2495cf5203b3e381e134",
+            "errors": []
+          },
+          {
+            "agent": "a01",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a02",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a03",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a04",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a05",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a06",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a07",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a08",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a09",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a10",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a11",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a12",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a13",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a14",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          },
+          {
+            "agent": "a15",
+            "schema_sha256": "21877437383c4aa0e8fc28bbe3abc1d801bac704010bcdd62a93e30dafd20ab6",
+            "errors": []
+          }
+        ],
+        "errors": [],
+        "schema_digests": [
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "21877437383c",
+          "49fe5adc63ba"
+        ]
+      },
+      "evidence_sha256": "03998dcee2436329c1cd659960f34255f4d6dfd5e6c308086423ecfab6467e88"
+    },
+    {
+      "id": "P4",
+      "title": "Peer network loads in the browser runtime",
+      "status": "pass",
+      "ms": 900,
+      "evidence": {
+        "agents": 16,
+        "declared_depth": 2,
+        "load_ms": 900,
+        "load_ms_source": "recorded",
+        "budget_ms": 20000,
+        "network_sha256": "7d3cfade33dbcc0b9feeea1928031845478208816239fc3ac0b540ee32ff979c"
+      },
+      "evidence_sha256": "94c7b72ef085d8f07d32b6d3a3b4088a846454e18a25d681e493318a680a865f"
+    },
+    {
+      "id": "P5",
+      "title": "Private context stays with the caller",
+      "status": "pass",
+      "ms": 100,
+      "evidence": {
+        "invocation_url": "https://fanout.example/agents/fanout/invoke.json",
+        "allow_rules": [
+          "session.locale"
+        ],
+        "forwarded_fields": [
+          "session.locale"
+        ],
+        "withheld_fields": [
+          "notary.canary",
+          "session.caller"
+        ],
+        "request_sha256": "a4391dee0207539c91f7a430d3a6b4c7473bcd4b29f62f83c43266250f63ad34",
+        "canary_in_request": false,
+        "status": 200,
+        "response_sha256": "de6d72e5f9c72b34fdb610c55809b5fbdae652bdc9af8fb2c07a4be9fa75e704",
+        "canary_in_response": false
+      },
+      "evidence_sha256": "dd23673be265e92d447b7a85d85df555eed7ea8b10dec2f5226cdf793dab796f"
+    },
+    {
+      "id": "P6",
+      "title": "Caller key and router stay with the caller",
+      "status": "pass",
+      "ms": 0,
+      "evidence": {
+        "peer_origin": "https://fanout.example",
+        "peer_requests": 4,
+        "requests_with_credential": 0,
+        "credential_configured": true,
+        "caller_router": "https://router.example",
+        "effective_router": "https://router.example/v1",
+        "peer_declared_router": "https://router.fanout.example/v1",
+        "router_replaced": false,
+        "exchange_digests": [
+          "e3b0c44298fc",
+          "e3b0c44298fc",
+          "e3b0c44298fc",
+          "a4391dee0207"
+        ]
+      },
+      "evidence_sha256": "76c10aba66f4d854d23af9efa54db8eea72d11b1efdcddcb2f2e86316d9d3614"
+    },
+    {
+      "id": "P7",
+      "title": "Refused, cyclic and over-budget requests fail closed",
+      "status": "pass",
+      "ms": 15,
+      "evidence": {
+        "denied_origin": {
+          "ok": true,
+          "detail": "origin_refused",
+          "reported_as_success": false
+        },
+        "cycle": {
+          "ok": true,
+          "detail": "alpha -> beta -> alpha",
+          "detected": true,
+          "stopped_by_budget": true,
+          "reported_as_success": false
+        },
+        "over_budget": {
+          "ok": true,
+          "detail": "agent_calls limit of 12 exceeded after 12 agent calls",
+          "agent_calls": 12,
+          "limit": 12,
+          "reported_as_success": false
+        }
+      },
+      "evidence_sha256": "9400aea832453a000b00786da3953bddad31ddec0b14f73459c78d7657f46dd0"
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 0,
+    "skip": 0,
+    "total": 7
+  },
+  "limits": {
+    "depth": 3,
+    "agent_calls": 12,
+    "remote_calls": 6,
+    "concurrency": 2,
+    "seconds": 60,
+    "load_ms": 20000,
+    "per_probe_seconds": {
+      "P1": 5,
+      "P2": 5,
+      "P3": 3,
+      "P4": 20,
+      "P5": 10,
+      "P6": 8,
+      "P7": 9
+    }
+  },
+  "issued_at": "2027-01-05T12:00:00Z",
+  "expires_at": "2027-01-06T12:00:00Z",
+  "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
+  "sig": {
+    "alg": "Ed25519",
+    "kid": "notary-2027-01",
+    "value": "iBmpV8tR_w_mNwIEgvIRf1JT-9d4IAMjS7xN9zns27tqXRwEPuYXKlLUUgd072Dt4UZDn_fVfInKZPanl_LeDQ"
+  }
+}
