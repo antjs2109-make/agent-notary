@@ -39,6 +39,44 @@
     </form>
   </section>
 
+  <section class="panel" id="assistant" aria-labelledby="assistant-title">
+    <h2 id="assistant-title">Ask the notary agent</h2>
+    <p class="hint">
+      The published <code>notary</code> front agent also runs on a model, with your own key (BYOK).
+      Pick a provider, save a key and ask. The key stays in this tab and is sent only to the provider you pick;
+      the seven deterministic probes below need no key at all.
+    </p>
+    <p class="hint" id="chat-note" aria-live="polite"></p>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+      <p class="empty" id="chat-empty">No messages yet. Ask the notary agent about a peer site, or for the badge snippet of a recorded receipt.</p>
+    </div>
+    <form id="chat-form" class="chat-form" novalidate>
+      <div class="chat-setup">
+        <label for="llm-provider">Provider</label>
+        <select id="llm-provider" name="provider">
+          <option value="otari">Otari</option>
+          <option value="openai">OpenAI</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="gemini">Gemini</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="huggingface">Hugging Face</option>
+          <option value="groq">Groq</option>
+        </select>
+        <label for="llm-model">Model</label>
+        <input id="llm-model" name="model" type="text" autocomplete="off" spellcheck="false" placeholder="model name">
+        <label for="api-key">API key</label>
+        <input id="api-key" name="key" type="password" autocomplete="off" spellcheck="false" placeholder="API key for the provider you picked" data-agent-check="key">
+        <button type="button" id="key-save" data-agent-check="key-save">Save key</button>
+        <span class="hint" id="key-state" aria-live="polite"></span>
+      </div>
+      <div class="chat-compose">
+        <label class="sr-only" for="chat-input">Message to the notary agent</label>
+        <textarea id="chat-input" name="message" rows="2" placeholder="Ask the notary agent…" data-agent-check="input"></textarea>
+        <button type="submit" class="primary" id="chat-send" data-agent-check="send">Send</button>
+      </div>
+    </form>
+  </section>
+
   <section class="panel" aria-labelledby="scenarios-title">
     <h2 id="scenarios-title">Recorded peers</h2>
     <div class="scenario-list" id="scenario-list" role="group" aria-label="Recorded peers"></div>

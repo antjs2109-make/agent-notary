@@ -1,4 +1,5 @@
 import { loadNetwork } from "./runtime/loader.js";
+import { initNotaryChat } from "./chat.js";
 
 const $ = (id) => document.getElementById(id);
 const STATUS_LABEL = { pass: "pass", fail: "fail", skip: "skip", running: "running", idle: "waiting" };
@@ -360,9 +361,15 @@ function readHistory() {
   }
 }
 
+function appendHistory(entry) {
+  const entries = readHistory().filter((item) => item.scenario !== entry.scenario);
+  entries.unshift(entry);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(entries.slice(0, 20)));
+  renderHistory();
+}
+
 function saveReceipt(scenario) {
-  const entries = readHistory().filter((entry) => entry.scenario !== scenario.id);
-  entries.unshift({
+  appendHistory({
     scenario: scenario.id,
     base: scenario.subject.base,
     network: scenario.subject.network,
@@ -372,8 +379,6 @@ function saveReceipt(scenario) {
     expires_at: scenario.receipt.expires_at,
     receipt: scenario.receipt,
   });
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(entries.slice(0, 20)));
-  renderHistory();
   $("history").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -443,11 +448,11 @@ async function boot() {
     selectScenario(demo.scenarios[0]);
   } catch (error) {
     $("demo-note").textContent = `Could not load the recorded runs (${error.message}). Run: python3 -m notary.cli replay`;
-    return;
   }
 
+  let manifest = null;
   try {
-    const manifest = await fetch("agent-manifest.json", { cache: "no-store" }).then((response) => response.json());
+    manifest = await fetch("agent-manifest.json", { cache: "no-store" }).then((response) => response.json());
     const loaded = await loadNetwork(manifest, "notary");
     const pill = $("runtime-pill");
     pill.dataset.state = "ok";
@@ -456,6 +461,14 @@ async function boot() {
     const pill = $("runtime-pill");
     pill.dataset.state = "error";
     pill.textContent = `runtime error: ${error.message}`;
+  }
+
+  if (manifest) {
+    try {
+      await initNotaryChat({ manifest, demo: state.demo, appendHistory });
+    } catch (error) {
+      $("chat-note").textContent = `The chat could not start (${error.message}).`;
+    }
   }
 }
 

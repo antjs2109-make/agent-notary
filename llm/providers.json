@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "note": "BYOK routers the notary chat can use. Nothing here is loaded or contacted until the visitor saves a key and sends a message; the key is attached only to the origin of the provider the visitor picked. All endpoints except Anthropic speak the OpenAI chat-completions format.",
+  "default_provider": "otari",
+  "providers": [
+    {
+      "id": "otari",
+      "label": "Otari",
+      "format": "openai",
+      "endpoint": "https://api.otari.ai/api/v1/chat/completions",
+      "model": "alibaba/qwen3.8-flash"
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "format": "openai",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-5.5"
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "format": "openai",
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+      "model": "google/gemma-4-31b-it:free"
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini",
+      "format": "openai",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic",
+      "format": "anthropic",
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "model": "claude-sonnet-4-6"
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face",
+      "format": "openai",
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "model": ""
+    },
+    {
+      "id": "groq",
+      "label": "Groq",
+      "format": "openai",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "model": "openai/gpt-oss-120b"
+    }
+  ]
+}

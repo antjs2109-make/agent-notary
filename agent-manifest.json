@@ -20,8 +20,13 @@
     "router": null,
     "model": null,
     "byok": true,
-    "mode": "no-default-inference",
-    "note": "The seven probes are deterministic checks and call no model, so this site publishes no default router. A deployment that mounts a model-driven front agent takes the visitor's router, model and key; the key is attached only to router requests, and probe P6 fails if it ever reaches a peer origin."
+    "mode": "byok-chat",
+    "note": "The seven probes are deterministic checks and need no model. The page's chat path runs the published notary front agent on a model with the visitor's own key: the visitor picks a provider (site/llm/providers.json), and the key is attached only to requests sent to that provider's origin."
+  },
+  "llm_router": {
+    "byok_router": "https://api.otari.ai/api/v1/chat/completions",
+    "byok": true,
+    "note": "No publisher-funded default. A visitor's own key runs the notary front agent at the BYOK router they choose (Otari by default); the page's provider list is site/llm/providers.json."
   },
   "peer_policy": {
     "allow": [
@@ -34,7 +39,15 @@
     "agentTools": [
       "save_receipt",
       "copy_badge"
-    ]
+    ],
+    "effects": {
+      "read": [
+        "copy_badge"
+      ],
+      "write": [
+        "save_receipt"
+      ]
+    }
   },
   "links": {
     "file": "links.json"
