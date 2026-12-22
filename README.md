@@ -21,16 +21,17 @@ networks, runtime, interface, actions), recorded peers for an offline replay, an
 
 ```shell
 ./demo.sh --eval                              # 1) keyless offline evaluation: 16/16 checks, ~8 s (alias: python3 -m notary.cli evaluate)
-python3 -m unittest discover -s tests -t .    # 2) full unit + integration suite: 141 tests, ~60 s
+python3 -m unittest discover -s tests -t .    # 2) full unit + integration suite: 146 tests, ~45 s
 ./demo.sh                                     # 3) full local demo: tests + replay + two origins + live 7/7 + browser page
 ```
 
-**Test results (2026-12-21, this checkout):**
+**Test results (2026-12-23, this checkout):**
 
 | Command | Result |
 | --- | --- |
-| `./demo.sh --eval` (`python3 -m notary.cli evaluate`) | **16/16 checks PASS** in ~8 s · 12/12 scenarios · 84 probe checks (62 pass / 8 fail / 14 skip) · `EVALUATION PASS` |
-| `python3 -m unittest discover -s tests -t .` | **Ran 141 tests … OK** (~60 s, includes the OpenSSL Ed25519 cross-check) |
+| `./demo.sh --eval` (`python3 -m notary.cli evaluate`) | **16/16 checks PASS** in ~6 s · 12/12 scenarios · 84 probe checks (62 pass / 8 fail / 14 skip) · `EVALUATION PASS` |
+| `python3 -m unittest discover -s tests -t .` | **Ran 146 tests … OK** (~45 s, includes the OpenSSL Ed25519 cross-check) |
+| official Stage 1 conformance (files + page) | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` → **PASS** on try 1 (6.5 s), `page.model` skipped (no key set) |
 | `python3 -m notary.cli replay` | **OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.** |
 | `python3 -m notary.cli run http://127.0.0.1:8081 --network menu --approve` | **verdict: pass (7 pass / 0 fail / 0 skip)** against the bundled demo peer |
 | secret / personal-data scan | 0 secrets · 0 personal data in the repository |
@@ -54,7 +55,7 @@ budget, consent-before-contact, expiry, tamper detection and the caller gate. Se
 | Keyless offline evaluation (artifacts, replay, receipts, gate, orchestration) | Implemented (`notary/evaluate.py`, `python3 -m notary.cli evaluate`, `./demo.sh --eval`) |
 | MCP baseline tools `canonical_sha256`, `validate_json_schema` | Implemented for local runs in `tools/serve.py`; a deployed host needs a real endpoint |
 | Deterministic multi-agent workflow with digests and budget | Implemented (`notary/workflow.py`) |
-| Model-driven conversational agent loop (nsDeploy, BYOK router) | **Not yet.** The notary's agents are deterministic checks, so no model is needed to run them. A conversational front agent would be mounted with the reference runtime |
+| BYOK chat: model-driven conversational loop over the published `notary` front agent | Implemented (`site/chat.js`, `site/llm/providers.json`, `llm_router.byok_router`) — OpenAI-compatible + Anthropic Messages; the visitor's key stays in the tab and goes only to the chosen provider's origin |
 | Public HTTPS deployment, demo video, screenshots | **Not yet.** Needed for submission; see `documents/cognizant-2027/제출용_정리본.txt` |
 
 The receipt never depends on the model. It reports what the prober observed, which is why the same checks can be
@@ -128,6 +129,8 @@ signed receipt  ──▶  history / badge / another agent's gate
 | `notary/evaluate.py` | The keyless offline evaluation: artifacts, replay, receipts, gate, orchestration |
 | `notary/cli.py` | `evaluate`, `replay`, `run`, `verify`, `keygen` |
 | `site/` | The agent site: manifest, networks, runtime, interface, actions, published key, demo data |
+| `site/chat.js` | BYOK chat: runs the `notary` front agent on the visitor's model, calls the two site actions as tools |
+| `site/llm/providers.json` | Provider registry (endpoint, model, wire format) for the chat; https-only |
 | `peer-demo/` | A second site you can actually call, on its own port |
 | `tools/serve.py` | Static server with CORS, the peer invocation endpoint and the two MCP tools |
 | `fixtures/` | Twelve recorded peers with recorded latencies and the scenario table |
@@ -201,11 +204,43 @@ The page loads `demo/replay.json`, so it plays twelve recorded runs without a ne
 refuse the consent dialog, watch the seven probes, then verify the receipt in the browser with WebCrypto (or read the
 fallback message when the browser has no Ed25519 support).
 
+### BYOK chat (the model path)
+
+The same page has an **Ask the notary agent** panel. It runs the published `notary` front agent on a model in the
+browser with the visitor's own key: pick a provider (Otari by default, OpenAI, OpenRouter, Gemini, Anthropic,
+Hugging Face, Groq — `site/llm/providers.json`), paste a key (field `data-agent-check="key"`), press *Save key*, and
+send a message. The page posts the agent's published instructions plus the two registered site actions
+(`copy_badge` read, `save_receipt` write) as tools in an OpenAI-compatible chat completion (Anthropic Messages for
+Anthropic), runs any tool call as the matching site action, sends its result back, and shows the answer. The key is
+kept only in this tab's `sessionStorage` and is attached only to requests sent to the chosen provider's origin.
+Nothing is contacted until the visitor sends a message; the probes need no key at all.
+
+The manifest publishes `llm_router.byok_router` (`https://api.otari.ai/api/v1/chat/completions`) and the action
+effects (`actions.effects`), so the M4 `manifest.router` check passes on the files alone.
+
+### Official Stage 1 conformance check
+
+The challenge update of 2026-12-18 says the script judges run for Stage 1 is the conformance checker in
+`github.com/cognizant-ai-labs/agentic-web`. Run it against the local site:
+
+```shell
+python3 tools/serve.py --root site --port 8080 &        # site on :8080
+CHROME=/path/to/chrome node agentic-web/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site --json
+```
+
+Result on 2026-12-23: **PASS** on try 1 in 6.5 s (file check 26 checks + page check: `P1 page.runs` — 5 model
+requests to api.otari.ai carrying `notary`'s instructions, the scripted model's tool call ran; `P3 page.grounded` —
+`copy_badge` called and its result came back; `P6 page.key` — the key went only to the model router; `M4
+manifest.router` — BYOK router). The remaining warnings are `S2 site.https` (loopback HTTP is fine for local
+testing; the deployed site must be HTTPS) and `R1 runtime.reference` (the reference runtime expects a `link_slots`
+declaration for this network's named `prober` reference; a warning, not a failure). `page.model` is skipped without
+a `CONFORMANCE_OTARI_API_KEY`; with one set it makes one real request to Otari with model `alibaba/qwen3.8-flash`.
+
 ---
 
 ## 5. Verification results
 
-All figures below come from the commands in §4 on this checkout (2026-12-21).
+All figures below come from the commands in §4 on this checkout (2026-12-23).
 
 **Keyless offline evaluation: 16/16 checks pass in ~8 s** (`python3 -m notary.cli evaluate` or `./demo.sh --eval`).
 The checks are the published site artifacts (A1-A7: manifest, both networks and their named links, links.json,
@@ -214,7 +249,7 @@ byte-identical on re-run), the receipts (C1-C3: offline verification, 24 h expir
 tamper detection) and the orchestration (D1-D4: 5-agent trace within budget, prompt-injection boundary, consent
 refusal sends nothing, skip is never a pass).
 
-**Unit tests: 141 tests, all passing.** They cover canonical JSON, RFC 8032 vectors, an OpenSSL cross-check in both
+**Unit tests: 146 tests, all passing.** They cover canonical JSON, RFC 8032 vectors, an OpenSSL cross-check in both
 directions, the JSON Schema subset, manifest and network validation, reference resolution and cycle detection,
 `sly_data` filtering, budget enforcement, consent, the recording transport, every probe's pass and fail path, receipt
 signing and tampering, expiry, the workflow's injection boundary, determinism, the replay report, the offline
@@ -313,7 +348,7 @@ if not verify_receipt(receipt, keys)["ok"] or receipt["verdict"] != "pass":
 | `links.json` named peer-network link map | `site/links.json` — `notary` binds `prober` to the same-site `probe-runner` network; the browser runtime and probe P2 both resolve it |
 | Browser runtime: parse, validate, reject invalid networks before any call, bound execution | `site/runtime/loader.js`, `notary/budget.py` |
 | Interface | `site/index.html`, `site/app.js`, `site/styles.css` |
-| BYOK interface | Router and model are site metadata; the key stays in the browser, and `P6` proves it is not sent to a peer. The demo runs without a key because the checks need no model |
+| BYOK interface | `site/chat.js` + `site/llm/providers.json`: the visitor picks a provider (Otari default, OpenAI, OpenRouter, Gemini, Anthropic, Hugging Face, Groq), saves their own key in the tab, and the page sends the published `notary` instructions plus the two site actions as tools. The key is attached only to that provider's origin; P6 proves a key never reaches a peer. Seven probes run with no key |
 | Site actions with name, purpose, schema, effect | `site/actions.json`, `save_receipt` and `copy_badge` |
 | Consent before each third-party contact, remembered per origin | `notary/consent.py`, consent dialog in `site/app.js` |
 | Private context deny-by-default with explicit allow rules | `filter_private_context`, probe P5 |
@@ -341,9 +376,11 @@ if not verify_receipt(receipt, keys)["ok"] or receipt["verdict"] != "pass":
 
 ## 9. Honest limitations
 
-* **The runtime is deterministic, not conversational.** The seven probes are checks; there is nothing for a model to
-  decide. A deployed version should mount the same network in the reference nsDeploy runtime for the conversational
-  front agent and keep the probes as tools.
+* **The probes are deterministic; the chat is the model path.** The seven probes are checks and need no model. The
+  page's BYOK chat (`site/chat.js`) runs the published `notary` front agent's instructions on the visitor's own
+  model and can call the two registered site actions (`copy_badge`, `save_receipt`) as tools. The chat cannot run
+  P1–P7 itself yet; those run from the form or the CLI. A conversational run through the nsDeploy reference runtime
+  remains a later mount, since that runtime cannot load this network's named `prober` reference as published.
 * **Offline replay uses recorded latencies.** Milliseconds in a replay come from the recordings; the live command
   measures wall-clock time.
 * **CORS is modelled, not simulated.** In a replay, a refused origin is raised by the recorded transport; in a live
@@ -374,7 +411,7 @@ work/cognizant-agentic-web/
 ├─ peer-demo/                 a second origin to call
 ├─ tools/serve.py             CORS static server + invocation endpoint + MCP tools
 ├─ fixtures/                  twelve recorded peers and scenarios.json
-├─ tests/                     141 unit tests
+├─ tests/                     146 unit tests
 ├─ verification/              generated report and demo signing seed
 └─ docs/                      architecture notes, submission description and the demo script
 ```

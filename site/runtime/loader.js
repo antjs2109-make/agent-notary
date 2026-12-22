@@ -8,8 +8,9 @@
  *   3. enforce finite execution limits before anything runs.
  *
  * It deliberately contains no model client: the notary's agents are deterministic
- * checks, so there is nothing for a model to decide. A conversational front agent
- * would be added by loading the same network in the nsDeploy reference runtime.
+ * checks, so there is nothing for a model to decide. The optional BYOK chat that
+ * runs the front agent's instructions on a visitor-supplied model lives in
+ * site/chat.js and calls the site actions this loader validates.
  */
 
 const ORIGIN = new URL("../", import.meta.url);

@@ -237,18 +237,39 @@ def _artifact_checks(site: Path, scenario_ids: list[str]) -> list[EvalCheck]:
     def offline_page_check():
         html = (site / "index.html").read_text(encoding="utf-8")
         app = (site / "app.js").read_text(encoding="utf-8")
+        chat_path = site / "chat.js"
+        chat = chat_path.read_text(encoding="utf-8") if chat_path.exists() else ""
         external = []
         for marker in ('<script src="http', "<script src='http", '<link rel="stylesheet" href="http'):
             if marker in html:
                 external.append(marker)
         if "https://" in app:
             external.append("app.js references an external URL")
+        if "https://" in chat:
+            external.append("chat.js references an external URL (BYOK endpoints belong in llm/providers.json)")
+        providers = (_load(site / "llm" / "providers.json").get("providers") or []) if (site / "llm" / "providers.json").exists() else []
+        hosts = []
+        if not providers:
+            external.append("llm/providers.json lists no BYOK provider")
+        for provider in providers:
+            endpoint = provider.get("endpoint") or ""
+            if not endpoint.startswith("https://"):
+                external.append(f"llm/providers.json: {provider.get('id')} endpoint is not https")
+                continue
+            host = endpoint.split("//", 1)[1].split("/", 1)[0]
+            if host:
+                hosts.append(host)
+            if provider.get("format") not in {"openai", "anthropic"}:
+                external.append(f"llm/providers.json: {provider.get('id')} has an unreadable format")
         return (not external), (
-            "page loads only same-origin files: styles.css, app.js, runtime/loader.js, demo/replay.json, .well-known key — no CDN, no analytics"
+            "page loads only same-origin files: styles.css, app.js, chat.js, runtime/loader.js, "
+            "demo/replay.json, actions.json, llm/providers.json, .well-known key — no CDN, no analytics; "
+            "BYOK endpoints are https-only and contacted only after the visitor saves a key "
+            f"({', '.join(sorted(set(hosts)))})"
             if not external else "; ".join(external)
         )
 
-    attempt("A7", "the demo page has no external script, style or network dependency", offline_page_check)
+    attempt("A7", "the demo page loads no external script, style or network dependency; BYOK endpoints are https-only", offline_page_check)
 
     return checks
 

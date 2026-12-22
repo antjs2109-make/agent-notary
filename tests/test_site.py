@@ -100,6 +100,44 @@ class SiteTests(unittest.TestCase):
         # The loader lives in runtime/, so its base must be one level up.
         self.assertIn('new URL("../", import.meta.url)', self.loader_js)
 
+    def test_the_chat_controls_carry_the_agent_check_marks(self):
+        for mark in ("key", "key-save", "input", "send"):
+            self.assertIn(f'data-agent-check="{mark}"', self.html)
+        chat_js = (SITE / "chat.js").read_text("utf-8")
+        for action in ("copy_badge", "save_receipt"):
+            self.assertIn(action, chat_js)
+
+    def test_the_manifest_declares_a_byok_router_that_is_in_the_provider_list(self):
+        router = self.manifest.get("llm_router") or {}
+        byok = router.get("byok_router", "")
+        self.assertTrue(byok.startswith("https://"), byok)
+        providers = load(SITE / "llm" / "providers.json")["providers"]
+        endpoints = {provider["endpoint"] for provider in providers}
+        self.assertIn(byok, endpoints)
+        labels = [provider["label"] for provider in providers]
+        self.assertIn("Otari", labels)
+        for provider in providers:
+            self.assertTrue(provider["endpoint"].startswith("https://"), provider["id"])
+            self.assertIn(provider.get("format"), {"openai", "anthropic"})
+            self.assertIsInstance(provider.get("model"), str)
+
+    def test_the_provider_select_lists_every_provider_in_the_registry(self):
+        providers = load(SITE / "llm" / "providers.json")["providers"]
+        for provider in providers:
+            self.assertIn(f'value="{provider["id"]}">{provider["label"]}</option>', self.html)
+
+    def test_the_manifest_effect_labels_match_actions_json(self):
+        effects = self.manifest["actions"].get("effects") or {}
+        labelled = {name: effect for effect, names in effects.items() for name in names}
+        for action in self.actions["actions"]:
+            self.assertEqual(labelled.get(action["name"]), action["effect"], action["name"])
+
+    def test_no_provider_endpoint_is_written_in_the_page_scripts(self):
+        # BYOK endpoints live in llm/providers.json, so the page loads no external host by itself.
+        chat_js = (SITE / "chat.js").read_text("utf-8")
+        self.assertNotIn("https://", self.app_js)
+        self.assertNotIn("https://", chat_js)
+
     def test_the_page_loads_the_recorded_runs_and_the_runtime(self):
         self.assertIn('src="app.js"', self.html)
         self.assertIn("demo/replay.json", self.app_js)

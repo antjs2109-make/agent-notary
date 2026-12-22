@@ -79,6 +79,18 @@ trustworthy. It claims that these checks were run, on these exact bytes, at this
 
 The replay report and the receipt pick the new probe up automatically.
 
+## Model path (BYOK chat)
+
+The probes and the receipt stay model-free. Alongside them `site/chat.js` runs the published `notary` front
+agent on a model the visitor chooses: the page reads the agent's published instructions and the two registered
+site actions (`copy_badge` read, `save_receipt` write) from the same public files, sends them as an
+OpenAI-compatible chat completion (or Anthropic Messages) straight from the browser to the provider's origin
+with the visitor's own key, runs any tool call as that site action, and returns its result to the model. The
+provider list is `site/llm/providers.json` (https only); the key lives in the tab's `sessionStorage` and is
+attached only to that origin. The manifest's `llm_router.byok_router` and `actions.effects` carry the same
+facts for other runtimes and for the Stage 1 conformance check. The chat cannot run P1-P7 itself: those run
+from the check form or the CLI.
+
 ## Interoperability
 
 * Canonical JSON is the only serialization rule; `canonical_sha256` is published as an MCP tool so anyone can
@@ -90,7 +102,8 @@ The replay report and the receipt pick the new probe up automatically.
 
 * Ed25519 here is a readable reference implementation: not constant time, not audited. A production signer should use
   libsodium, WebCrypto or `cryptography`. The wire format is identical.
-* The browser runtime is deterministic. It validates and instantiates networks, but the conversational agent loop
-  belongs to a model-backed runtime such as nsDeploy.
+* The browser runtime is deterministic. It validates and instantiates networks, and the BYOK chat runs the front
+  agent's instructions on a visitor-supplied model to call the two site actions. Running the seven probes from a
+  model turn (a model-driven run of the same network) belongs to a later tool bridge or a reference runtime mount.
 * Consent is per origin per session; a reload asks again. That is deliberate for a demo, but a directory might want a
   persisted, inspectable consent list.

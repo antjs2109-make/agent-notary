@@ -7,7 +7,7 @@
 #   ./demo.sh --no-open    # do not try to open a browser
 #
 # What it does, in order:
-#   1. proves the engine: 141 unit tests, twelve recorded peers replayed offline
+#   1. proves the engine: 146 unit tests, twelve recorded peers replayed offline
 #   2. starts the notary site   (http://127.0.0.1:8080) — the page a judge opens
 #   3. starts the demo peer     (http://127.0.0.1:8081) — the second origin P5/P6 need
 #   4. runs a live check against that peer and verifies the receipt offline
