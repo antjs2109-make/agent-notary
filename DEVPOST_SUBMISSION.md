@@ -17,8 +17,8 @@ packages.
 | Source | _[GitHub repository URL — fill in after publishing]_ |
 | Demo video | _[YouTube public URL — fill in after recording]_ |
 | Screenshots | _[to be captured — 4 shots: home, consent + progress, receipt + verify, a failing probe]_ |
-| Prototype path | `work/cognizant-agentic-web/` |
-| Verification | **16/16 offline checks · 146 unit tests · 12/12 recorded peers replayed · 7/7 live probes · official Stage 1 conformance check PASS (2026-12-23) · receipts verify offline** |
+| Prototype path | `agent-notary/` (this repository) |
+| Verification | **16/16 offline checks · 149 unit tests · 12/12 recorded peers replayed · 7/7 live probes · official Stage 1 conformance check PASS (2026-12-23) · receipts verify offline** |
 
 ---
 
@@ -29,14 +29,14 @@ packages.
 | Submission window | **unchanged** — 2027-01-11 08:00 PT = **2027-01-12 01:00 KST** (16:00 UTC) | D-20 at check time |
 | Judging | 2027-01-11 10:00 PT → 01-18 17:00 PT; winners ~01-19; keep the site live 01-11 → at least 01-18 | unchanged |
 | Eligibility / cost | unchanged — age of majority, individual allowed, Korea eligible, no purchase or payment | unchanged |
-| Participants | **8,056** on the Devpost page (4,658 on 11-25; 4,890 on 12-10) | field has grown; Stage 1 conformance is the gate |
+| Participants | **8,403** on the Devpost page (2026-12-23 23:56 KST; 4,658 on 11-25; 4,890 on 12-10; 8,056 on 12-23 00:58) | field has grown; Stage 1 conformance is the gate |
 | Prize fund | **$13,000** including Otari credits: 1st $5,000 + $1,500 credit + F1 swag (replica helmet, signed cap, pullover); 2nd $3,000 + $750; 3rd $2,000 + $500; Employee prize $250 credit. Otari credit codes for the first 100 are gone | cash unchanged; swag added |
 | **Stage 1 script (new)** | Update 2026-12-18: **"this is the script that will be run for Stage 1"** — `node conformance/check_site.mjs https://your-site.example/` from `github.com/cognizant-ai-labs/agentic-web` | **must pass**; it checks files *and* drives the page in headless Chrome |
 | Office-hour FAQ 2026-12-17 | No-key demo alone is not enough: the page must run its published network on a model when a visitor brings a key; a chat message in / answer out; judges bring their own key; a key must go straight to the provider (never the site's server); a persona switch for two-role flows is encouraged; AI-written code is allowed | added the BYOK chat panel (see below) |
 
 ### Stage 1 conformance result (2026-12-23, local site)
 
-`node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` → **PASS** on try 1 (6.5 s).
+`node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` → **PASS** on try 1 (~7 s).
 Before this check the same script failed `M4 manifest.router` and `P1 page.runs` because the page sent no model
 request when started. Fixed the same day:
 
@@ -49,8 +49,14 @@ request when started. Fixed the same day:
   and their results go back to the model. The key is attached only to the chosen provider's origin.
 * The check reports: `P1 page.runs` pass (5 model requests to api.otari.ai carrying notary's instructions; the scripted
   model's tool call ran), `P3 page.grounded` pass (`copy_badge` called and its result came back), `P6 page.key` pass
-  (key went only to the model router), `M4 manifest.router` pass (BYOK router). Only `S2 site.https` (local HTTP) and
-  `R1 runtime.reference` remain as warnings. `page.model` is skipped locally because no `CONFORMANCE_OTARI_API_KEY` is set.
+  (key went only to the model router), `M4 manifest.router` pass (BYOK router). Only `S2 site.https` (local HTTP)
+  remains as a warning. `page.model` is skipped locally because no `CONFORMANCE_OTARI_API_KEY` is set.
+
+Audit 2026-12-23 (23:xx KST, local only): `R1 runtime.reference` is now clean too — `site/networks/notary.network.json`
+declares `link_slots.prober` and `site/agent-manifest.json` lists the MCP origin in `allowed_peers`, so the nsDeploy
+reference runtime loads the network. `site/chat.js` now binds a saved key to the provider it was saved for (switching
+providers drops it from memory instead of sending it to another provider's origin), 149 unit tests (3 new), and the
+LICENSE copyright holder is the project, not a personal name. Re-run after the edits: **PASS** on try 1, 7.0 s.
 
 ---
 
@@ -92,7 +98,9 @@ chooses, with the visitor's own key. The deterministic probes and their receipts
    `http://127.0.0.1:8081`). A judge cannot exercise P5/P6 against `https://peer.example`.
 2a. Replace the placeholder hosts: `site/links.json` binds the named reference `prober` to
    `https://notary.example/probe-runner` — change `notary.example` to the deployed origin (same-site `/probe-runner`).
-   `site/networks/notary.network.json` also carries the placeholder MCP URL `https://mcp.notary.example/mcp`.
+   `site/networks/notary.network.json` also carries the placeholder MCP URL `https://mcp.notary.example/mcp`, and
+   `site/agent-manifest.json` `allowed_peers` lists `https://mcp.notary.example` — update both to the deployed MCP
+   origin (or drop the MCP entry if no MCP endpoint is published).
 3. Record the video (< 2 min, you speaking, the site running in a real browser) and upload it public on YouTube.
 3a. Run the official Stage 1 script against the deployed URL and keep the report:
    `git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web && node agentic-web/conformance/check_site.mjs https://<domain>/` → PASS.
@@ -176,7 +184,7 @@ and against OpenSSL in both directions. Because the clock and the transport are 
 replay produces the same milliseconds, the same evidence hashes and the same signature on every
 machine.
 
-Verification in this repository: 16/16 keyless offline checks passing (`./demo.sh --eval`, ~8 s); 146 unit tests passing; twelve recorded peers replayed end to end
+Verification in this repository: 16/16 keyless offline checks passing (`./demo.sh --eval`, ~7 s); 149 unit tests passing; twelve recorded peers replayed end to end
 (84 probe runs, 62 pass, 8 fail, 14 skip, all twelve matching their expected per-probe statuses); a
 live run against a second origin passing 7 of 7 probes; every receipt verifying against the
 published key; byte-identical replays; and the official Stage 1 conformance script
@@ -215,7 +223,7 @@ when the runtime is correct.
 Receipts that verify offline, in the page and on the command line, with a key document a browser can
 consume directly.
 
-Reproducibility: twelve scenarios, identical signature bytes on re-run, 146 tests, and a report a
+Reproducibility: twelve scenarios, identical signature bytes on re-run, 149 tests, and a report a
 reader can regenerate with two commands.
 ```
 
@@ -258,7 +266,7 @@ The fastest path proves the engine in about 90 seconds and needs no key, no acco
 1. One command (macOS / Linux, Python 3.9+, standard library only)
    ./demo.sh --eval
    It runs the 16-check keyless offline evaluation in about eight seconds (no network, no key),
-   then ./demo.sh runs 146 unit tests, replays twelve recorded peers, starts the site on http://127.0.0.1:8080
+   then ./demo.sh runs 149 unit tests, replays twelve recorded peers, starts the site on http://127.0.0.1:8080
    and the demo peer on http://127.0.0.1:8081, runs a live 7-probe check against that peer, verifies
    the receipt offline, and leaves both servers up. Ctrl-C stops them.
 
@@ -356,7 +364,7 @@ Production notes
 
 | Time | Screen | Narration |
 | --- | --- | --- |
-| 2:00–2:18 | Terminal: `./demo.sh` → 146 tests, 12/12 replay, 7/7 live, `verified:` line | "The same repository proves itself: a hundred and forty-six tests, twelve recorded peers replayed byte for byte, seven of seven against a live second origin." |
+| 2:00–2:18 | Terminal: `./demo.sh` → 149 tests, 12/12 replay, 7/7 live, `verified:` line | "The same repository proves itself: a hundred and forty-nine tests, twelve recorded peers replayed byte for byte, seven of seven against a live second origin." |
 | 2:18–2:36 | `notary/probes.py` P5 and P6 beside the request log showing header names and digests only | "The private-context filter is deny-by-default, and the exchange log stores header names and body hashes — never a secret." |
 | 2:36–2:52 | Receipt JSON with the signature, then `openssl` verifying the same bytes | "Ed25519 from RFC 8032, cross-checked against OpenSSL in both directions, so the receipt is not trust-me-bro cryptography." |
 | 2:52–3:00 | Title card with the three-line gate: run → require verdict pass → call | "Gate a call in three lines: run the notary, require pass, then call the peer." |
@@ -367,11 +375,11 @@ Production notes
 
 Reproduce all of it with `./demo.sh` (or `./run_tests.sh`).
 
-| Claim | Command | Result on 2026-12-10 |
+| Claim | Command | Result (latest run 2026-12-23) |
 | --- | --- | --- |
-| 16 keyless offline checks | `python3 -m notary.cli evaluate` (or `./demo.sh --eval`) | `EVALUATION PASS` — 16/16 checks in ~8 s (2026-12-23) |
-| 146 unit tests | `python3 -m unittest discover -s tests -t .` | `Ran 146 tests ... OK` (~45 s, 2026-12-23) |
-| Official Stage 1 conformance (files + page) | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` | `PASS` on try 1, 6.5 s; `page.model` skipped (no key set) (2026-12-23) |
+| 16 keyless offline checks | `python3 -m notary.cli evaluate` (or `./demo.sh --eval`) | `EVALUATION PASS` — 16/16 checks in ~7 s (2026-12-23) |
+| 149 unit tests | `python3 -m unittest discover -s tests -t .` | `Ran 149 tests ... OK` (~45–55 s, 2026-12-23) |
+| Official Stage 1 conformance (files + page) | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` | `PASS` on try 1, ~7 s; `page.model` skipped (no key set) (2026-12-23) |
 | Twelve recorded peers, per-probe statuses | `python3 -m notary.cli replay` | `OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.` |
 | Live check against a second origin | `python3 -m notary.cli run http://127.0.0.1:8081 --network menu --approve` | `verdict: pass (7 pass / 0 fail / 0 skip)` |
 | Receipt verifies offline | `python3 -m notary.cli verify <receipt>` | `verified: http://127.0.0.1:8081 - verdict pass` |
@@ -438,7 +446,7 @@ offline data).
 ## 8. Repository map
 
 ```
-work/cognizant-agentic-web/
+agent-notary/  (repository root)
 ├─ README.md                 long-form technical readme (English)
 ├─ DEVPOST_SUBMISSION.md     this file
 ├─ Dockerfile                one container, stdlib python, serves the site
@@ -452,7 +460,7 @@ work/cognizant-agentic-web/
 ├─ peer-demo/                second origin used by the live check
 ├─ tools/serve.py            CORS static server + invocation endpoint + MCP tools
 ├─ fixtures/                 twelve recorded peers + scenarios.json
-├─ tests/                    146 unit tests
+├─ tests/                    149 unit tests
 ├─ verification/             generated replay report + demo signing seed (git-ignored)
 └─ docs/                     architecture notes and the two-minute demo script
 ```

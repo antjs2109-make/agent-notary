@@ -1,7 +1,7 @@
 {
   "url": "http://127.0.0.1:8080/",
   "check_version": "1.0.0",
-  "checked_at": "2026-12-22T15:57:26.541Z",
+  "checked_at": "2026-12-23T15:00:27.558Z",
   "result": "PASS",
   "retry": false,
   "summary": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.",
@@ -111,7 +111,7 @@
       "findings": [
         {
           "status": "pass",
-          "message": "The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters."
+          "message": "allowed_peers lists 1 partner origin."
         }
       ]
     },
@@ -384,15 +384,11 @@
       "spec": "not a spec rule",
       "basis": "reference",
       "rule_url": null,
-      "status": "warn",
+      "status": "pass",
       "findings": [
         {
-          "status": "warn",
-          "message": "notary: Sites that use the reference runtime cannot load this network. It reports: Agent 'notary' references missing tool 'prober'. A partner named in links.json also needs that name in the network's link_slots."
-        },
-        {
-          "status": "warn",
-          "message": "notary: notary lists the MCP server \"https://mcp.notary.example/mcp\", but allowed_peers does not list https://mcp.notary.example, so the reference runtime refuses it and notary fails when it runs. Add \"https://mcp.notary.example\" to allowed_peers."
+          "status": "pass",
+          "message": "notary: The reference runtime loads it and starts at the front agent."
         },
         {
           "status": "pass",
@@ -550,7 +546,7 @@
       {
         "try": 1,
         "outcome": "finished",
-        "ms": 6732
+        "ms": 6962
       }
     ],
     "real_request": {

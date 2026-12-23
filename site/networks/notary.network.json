@@ -3,6 +3,11 @@
     "description": "Front agent of Agent Notary. Verifies one peer agent site on request and returns a short-lived signed receipt.",
     "version": "0.4.0"
   },
+  "link_slots": {
+    "prober": {
+      "description": "The named peer-network reference for the same-site probe-runner network, bound in links.json."
+    }
+  },
   "tools": [
     {
       "name": "notary",

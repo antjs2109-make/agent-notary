@@ -34,6 +34,9 @@
       "https://little-oven.example"
     ]
   },
+  "allowed_peers": [
+    "https://mcp.notary.example"
+  ],
   "actions": {
     "file": "actions.json",
     "agentTools": [

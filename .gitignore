@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .env
 verification/keys/
+verification/live-receipt.json

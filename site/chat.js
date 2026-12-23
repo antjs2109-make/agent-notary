@@ -24,6 +24,7 @@ const state = {
   network: null,
   actions: [],
   key: "",
+  keyProvider: "", // provider id the in-memory key was saved for
   history: [], // canonical OpenAI chat-completions messages
 };
 
@@ -47,6 +48,15 @@ function setKeyState(text) {
 function setNote(text) {
   const node = $("chat-note");
   if (node) node.textContent = text;
+}
+
+function storedSession() {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+    return value && typeof value === "object" ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 function parseArgs(value) {
@@ -284,6 +294,22 @@ function applyProvider() {
     modelInput.value = provider.model || "";
     modelInput.placeholder = provider.model || "model name";
   }
+  // A key saved for one provider must never be attached to another provider's request.
+  if (state.key && state.keyProvider && provider && state.keyProvider !== provider.id) {
+    const owner = state.providers.get(state.keyProvider)?.label || state.keyProvider;
+    state.key = "";
+    state.keyProvider = "";
+    setKeyState(`The saved key belongs to ${owner}. Enter your ${provider.label} key and press “Save key”.`);
+  }
+  // Switching back to the provider a key was saved for restores that key from this tab only.
+  if (!state.key && provider) {
+    const stored = storedSession();
+    if (stored && stored.provider === provider.id && typeof stored.key === "string" && stored.key) {
+      state.key = stored.key;
+      state.keyProvider = provider.id;
+      setKeyState(`Key loaded from this tab (…${stored.key.slice(-4)}).`);
+    }
+  }
   if (provider) {
     setNote(`Chat requests go straight from this browser to ${provider.label} (${new URL(provider.endpoint).host}); nothing is sent until you press Send.`);
   }
@@ -297,6 +323,7 @@ function saveKey() {
     return;
   }
   state.key = key;
+  state.keyProvider = provider?.id || "";
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
       provider: provider?.id || "",
@@ -311,13 +338,8 @@ function saveKey() {
 }
 
 function restoreSession() {
-  let stored = null;
-  try {
-    stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
-  } catch {
-    stored = null;
-  }
-  if (!stored || typeof stored !== "object") return;
+  const stored = storedSession();
+  if (!stored) return;
   if (typeof stored.provider === "string" && state.providers.has(stored.provider)) {
     $("llm-provider").value = stored.provider;
     applyProvider();
@@ -325,6 +347,7 @@ function restoreSession() {
   if (typeof stored.model === "string" && stored.model) $("llm-model").value = stored.model;
   if (typeof stored.key === "string" && stored.key) {
     state.key = stored.key;
+    state.keyProvider = typeof stored.provider === "string" ? stored.provider : "";
     setKeyState(`Key loaded from this tab (…${stored.key.slice(-4)}).`);
   }
 }
@@ -334,7 +357,9 @@ async function submit() {
   const text = input.value.trim();
   if (!text) return;
   const provider = currentProvider();
-  const key = state.key || $("api-key").value.trim();
+  // Only a key saved for this provider (or one just typed for it) may be attached to its request.
+  const saved = state.key && provider && state.keyProvider === provider.id ? state.key : "";
+  const key = saved || $("api-key").value.trim();
   pushBubble("user", text);
   input.value = "";
   if (!provider) {
@@ -342,7 +367,7 @@ async function submit() {
     return;
   }
   if (!key) {
-    pushBubble("assistant", `Paste a ${provider.label} API key in the key field and press “Save key”, then send the message again. The key stays in this tab.`);
+    pushBubble("assistant", `Paste your ${provider.label} API key in the key field and press “Save key”, then send the message again. The key stays in this tab.`);
     return;
   }
   if (!currentModel(provider)) {
@@ -350,6 +375,7 @@ async function submit() {
     return;
   }
   state.key = key;
+  state.keyProvider = provider.id;
   state.history.push({ role: "user", content: text });
   await runLoop(provider);
 }

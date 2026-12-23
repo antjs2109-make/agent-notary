@@ -2,7 +2,7 @@
 
 Prototype for the Open Agentic Web Challenge (Cognizant, 2026-11-11 - 2027-01-11).
 
-The package is dependency free: Python 3.11+ standard library only. It contains
+The package is dependency free: Python 3.9+ standard library only. It contains
 
   canonical   canonical JSON and SHA-256 helpers (one serialization rule)
   ed25519     RFC 8032 Ed25519, so receipts can be signed and verified offline

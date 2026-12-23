@@ -15,7 +15,7 @@ repository with no API key, no account, no third-party package and no network.
 | Live site | _[PUBLIC HTTPS URL — to be filled in after deployment]_ |
 | Source | _[GitHub repository URL — to be filled in after publishing]_ |
 | Demo video | _[YouTube public URL — to be recorded, ≤ 2:00, entrant's own voice]_ |
-| Prototype path | `work/cognizant-agentic-web/` |
+| Prototype path | `agent-notary/` (this repository) |
 | Verified on | 2026-12-23 (see §3) |
 
 ---
@@ -72,7 +72,7 @@ total, 20 s load.
 * **`peer-demo/`** — a second origin to call, so P5 and P6 exercise a real origin boundary.
 * **`fixtures/`** — twelve recorded peers (one passing, ten failing a specific probe or failing
   closed, one browser-only peer that gets `pass_with_skips`) and the scenario table.
-* **`tests/`** — 146 unit tests.
+* **`tests/`** — 149 unit tests.
 * **`tools/serve.py`** — CORS static server, the peer invocation endpoint and two MCP tools
   (`canonical_sha256`, `validate_json_schema`).
 
@@ -83,13 +83,13 @@ total, 20 s load.
 Requirements: Python 3.9+ (developed on 3.12). Nothing to install.
 
 ```shell
-cd work/cognizant-agentic-web
+cd agent-notary   # the repository root
 
 # 1. 30-second keyless offline evaluation: site artifacts, 12 recorded peers, 7 probes,
 #    agent orchestration trace, consent gate, Ed25519 receipts, expiry, tamper check, caller gate
 ./demo.sh --eval                 # same as: python3 -m notary.cli evaluate
 
-# 2. Full unit suite (146 tests, includes the OpenSSL Ed25519 cross-check)
+# 2. Full unit suite (149 tests, includes the OpenSSL Ed25519 cross-check)
 python3 -m unittest discover -s tests -t .
 
 # 3. Full local demo: tests, replay, both origins, live 7-probe check, offline verify, browser page
@@ -102,7 +102,7 @@ per check and exits non-zero if any check fails:
 
 ```
 Replay : 12/12 scenarios matched expectation · 84 probe checks: 62 pass / 8 fail / 14 skip
-Checks : 16/16 passed in ~8 s
+Checks : 16/16 passed in ~7 s
 EVALUATION PASS
 ```
 
@@ -142,9 +142,9 @@ Or in containers: `docker compose up --build` (site on :8080, peer on :8081).
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Offline evaluation | `python3 -m notary.cli evaluate` | **16/16 checks PASS** in ~6 s · `EVALUATION PASS` |
-| Unit + integration tests | `python3 -m unittest discover -s tests -t .` | **Ran 146 tests … OK** (~45 s, includes OpenSSL cross-check) |
-| Official Stage 1 conformance | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` | **PASS** on try 1 (6.5 s): `page.runs`, `page.grounded`, `page.key`, `manifest.router` pass; `page.model` skipped (no key set) |
+| Offline evaluation | `python3 -m notary.cli evaluate` | **16/16 checks PASS** in ~7 s · `EVALUATION PASS` |
+| Unit + integration tests | `python3 -m unittest discover -s tests -t .` | **Ran 149 tests … OK** (~45–55 s, includes OpenSSL cross-check) |
+| Official Stage 1 conformance | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` | **PASS** on try 1 (~7 s): `page.runs`, `page.grounded`, `page.key`, `manifest.router` pass; only `S2 site.https` warns (local HTTP); `page.model` skipped (no key set) |
 | Offline replay | `python3 -m notary.cli replay` | **OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip** across 84 probe checks |
 | Determinism | second replay in `evaluate` | all 12 receipt signatures byte-identical on re-run |
 | Receipts verify offline | `verify_receipt` at issued+1h | 12/12 verified against `site/.well-known/notary-keys.json` |
@@ -264,8 +264,9 @@ in about eight seconds with no network, no key — then `./demo.sh` for the live
   `python3 -m notary.cli keygen --out site/.well-known --kid notary-2027-02` and re-issue receipts.
 * No analytics, no cookies, no third-party scripts. Receipt history lives in `localStorage` and can be cleared.
 * The BYOK chat keeps the visitor's key in the tab's `sessionStorage` and attaches it only to the request to the
-  chosen provider's origin; the official conformance check's `page.key` probe confirms the key goes nowhere else.
-  Nothing in the repository holds a publisher key.
+  chosen provider's origin (a key saved for one provider is dropped from memory when another provider is
+  selected, so it cannot be sent to a different provider); the official conformance check's `page.key` probe
+  confirms the key goes nowhere else. Nothing in the repository holds a publisher key.
 * Secret and personal-data scan before every commit: no API keys, tokens, phone numbers, resident
   number, personal email addresses or names; the only `sk-or-v1-…` strings are the recorded fixture
   placeholder `sk-or-v1-RECORDED-KEY-NOT-A-REAL-SECRET`.
@@ -275,7 +276,7 @@ in about eight seconds with no network, no key — then `./demo.sh` for the live
 * **The probes need no model; the chat is the model path.** The seven probes are deterministic checks and need no
   model. The BYOK chat runs the published `notary` instructions on the visitor's model and calls the two site
   actions; it cannot run P1–P7 itself yet. A model-driven run through the nsDeploy reference runtime remains a
-  later mount (the reference runtime also reports this network's named `prober` reference as a warning).
+  later mount (the network declares `prober` in `link_slots` and `links.json` so that runtime can load it).
 * **BYOK is visitor-supplied.** There is no publisher-funded default model; without a key the chat asks for one
   and the probes still work. Any OpenAI-compatible provider or Anthropic can be the router they pick.
 * **Offline replay uses recorded latencies.** Milliseconds in a replay come from the recordings; the
@@ -296,8 +297,8 @@ in about eight seconds with no network, no key — then `./demo.sh` for the live
    `git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web && node agentic-web/conformance/check_site.mjs https://<host>/`
    → must be `PASS`; with a `CONFORMANCE_OTARI_API_KEY` set, `page.model` also confirms Otari accepts the chat request.
 2. **Point the placeholders at the deployed origin:** `site/links.json` (`prober` →
-   `https://<host>/probe-runner`), `site/agent-manifest.json` `peer_policy.allow`, and
-   `notary.network.json`'s MCP placeholder URL if an MCP endpoint is published.
+   `https://<host>/probe-runner`), `site/agent-manifest.json` `peer_policy.allow` and `allowed_peers`
+   (the MCP origin), and `notary.network.json`'s MCP placeholder URL if an MCP endpoint is published.
 3. **Generate a real signing key** (`keygen`), re-run `python3 -m notary.cli replay` to re-issue
    receipts, and keep the seed out of the repository.
 4. **Capture four screenshots:** home (URL field, two networks, "runtime ok"), consent dialog with

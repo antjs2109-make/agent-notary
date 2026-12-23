@@ -138,6 +138,27 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("https://", self.app_js)
         self.assertNotIn("https://", chat_js)
 
+    def test_link_slots_declare_the_named_prober_reference(self):
+        network = load(SITE / "networks" / "notary.network.json")
+        self.assertIn("prober", network.get("link_slots") or {})
+
+    def test_allowed_peers_lists_every_mcp_server_origin(self):
+        from urllib.parse import urlparse
+
+        peers = self.manifest.get("allowed_peers") or []
+        network = load(SITE / "networks" / "notary.network.json")
+        for tool in network["tools"]:
+            for child in tool.get("tools", []):
+                if isinstance(child, dict) and child.get("url"):
+                    parsed = urlparse(child["url"])
+                    self.assertIn(f"{parsed.scheme}://{parsed.netloc}", peers)
+
+    def test_the_chat_keeps_a_saved_key_bound_to_its_provider(self):
+        # A key saved for one provider must not be attached to another provider's request.
+        chat_js = (SITE / "chat.js").read_text("utf-8")
+        self.assertIn("keyProvider", chat_js)
+        self.assertIn("state.keyProvider === provider.id", chat_js)
+
     def test_the_page_loads_the_recorded_runs_and_the_runtime(self):
         self.assertIn('src="app.js"', self.html)
         self.assertIn("demo/replay.json", self.app_js)
