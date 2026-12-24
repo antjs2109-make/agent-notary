@@ -462,7 +462,8 @@ agent-notary/  (repository root)
 ├─ fixtures/                 twelve recorded peers + scenarios.json
 ├─ tests/                    149 unit tests
 ├─ verification/             generated replay report + demo signing seed (git-ignored)
-└─ docs/                     architecture notes and the two-minute demo script
+└─ docs/                     architecture notes + diagram (architecture.svg/.png), SUBMISSION_FINAL.md
+                             (final copy-paste pack), DEMO_VIDEO_SCRIPT.md (≤ 2:00 script), screenshots/
 ```
 
 License: MIT. Third-party code: none.

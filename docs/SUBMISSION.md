@@ -5,7 +5,9 @@
 
 This is the short, self-contained English submission description and the demo scenario. The full
 copy-paste form answers, video cue sheet and evidence log live in `DEVPOST_SUBMISSION.md`; the
-architecture notes are in `docs/architecture.md`. Everything here is reproducible from this
+architecture notes are in `docs/architecture.md` (diagram: `docs/architecture.svg` / `.png`). The final
+Devpost copy-paste pack with the 2026-12-25 gate results and screenshot list is `docs/SUBMISSION_FINAL.md`.
+Everything here is reproducible from this
 repository with no API key, no account, no third-party package and no network.
 
 | | |
@@ -201,7 +203,7 @@ The sixteen evaluation checks, grouped as the command prints them:
 Rules that shape this: the video must be **two minutes or less**, must show the project **running in
 a browser**, and must be **the entrant explaining it** in their own voice; no unlicensed music or
 third-party marks. Record at 1920×1080, browser zoom 110 %, notifications off, one tab per scene,
-address bar visible. The full cue sheet is `docs/demo-script.md`.
+address bar visible. The full cue sheet is `docs/DEMO_VIDEO_SCRIPT.md` (the older shorter guide is `docs/demo-script.md`).
 
 | Time | Screen | Narration |
 | --- | --- | --- |

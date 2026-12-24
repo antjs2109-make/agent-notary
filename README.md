@@ -400,7 +400,11 @@ if not verify_receipt(receipt, keys)["ok"] or receipt["verdict"] != "pass":
 agent-notary/  (repository root)
 ├─ README.md                  this file
 ├─ DEVPOST_SUBMISSION.md      submission copy, demo cue sheet, judge instructions, evidence
+├─ docs/SUBMISSION_FINAL.md   final Devpost copy-paste pack (fields, gate results, screenshots, checklist)
 ├─ docs/SUBMISSION.md         English submission description + demo scenario (start here)
+├─ docs/DEMO_VIDEO_SCRIPT.md  ≤ 2:00 demo video script (timed, narration, captions, cue card)
+├─ docs/architecture.svg/.png architecture diagram (three columns, flow ①–⑧, gate results)
+├─ docs/screenshots/          six judge-facing screenshots (home, consent, progress, receipt, failure)
 ├─ LICENSE                    MIT
 ├─ Dockerfile                 one container (stdlib Python only), serves the site
 ├─ docker-compose.yml         site + demo peer as two origins
@@ -414,7 +418,8 @@ agent-notary/  (repository root)
 ├─ fixtures/                  twelve recorded peers and scenarios.json
 ├─ tests/                     149 unit tests
 ├─ verification/              generated report and demo signing seed
-└─ docs/                      architecture notes, submission description and the demo script
+└─ docs/                      architecture notes + diagram, submission description, demo video script,
+                              final submission pack and screenshots
 ```
 
 ## 11. License
