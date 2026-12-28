@@ -5,20 +5,20 @@
 Stage 2 (four equally weighted criteria).
 
 This file is the whole submission in one place: the copy-paste form answers, the demo video cue
-sheet, the judge-facing run instructions, and the evidence behind every number. Nothing here is
-deployed: the prototype runs from this repository with no keys, no network and no third-party
-packages.
+sheet, the judge-facing run instructions, and the evidence behind every number. It is deployed at
+https://antjs2109-make.github.io/agent-notary/ (source: https://github.com/antjs2109-make/agent-notary);
+the prototype also runs from this repository with no keys, no network and no third-party packages.
 
 | | |
 | --- | --- |
 | Project name | **Agent Notary** |
 | Track / stack requirement | none — the specification requires published JSON + a browser runtime + an interface, not a framework |
-| Live site | _[PUBLIC HTTPS URL — fill in after deployment]_ |
-| Source | _[GitHub repository URL — fill in after publishing]_ |
+| Live site | **https://antjs2109-make.github.io/agent-notary/** (GitHub Pages, deployed 2026-12-28) |
+| Source | **https://github.com/antjs2109-make/agent-notary** (public, MIT) |
 | Demo video | _[YouTube public URL — fill in after recording]_ |
-| Screenshots | _[to be captured — 4 shots: home, consent + progress, receipt + verify, a failing probe]_ |
+| Screenshots | `docs/screenshots/` 01–06 (re-captured 2026-12-28): home, consent + progress, receipt + verify, a failing probe |
 | Prototype path | `agent-notary/` (this repository) |
-| Verification | **16/16 offline checks · 149 unit tests · 12/12 recorded peers replayed · 7/7 live probes · official Stage 1 conformance check PASS (2026-12-23) · receipts verify offline** |
+| Verification | **16/16 offline checks · 149 unit tests · 12/12 recorded peers replayed · 7/7 live probes · official Stage 1 conformance check PASS on the live URL (2026-12-28, try 1) · receipts verify offline against key `notary-2027-02`** |
 
 ---
 
@@ -53,8 +53,10 @@ request when started. Fixed the same day:
   remains as a warning. `page.model` is skipped locally because no `CONFORMANCE_OTARI_API_KEY` is set.
 
 Audit 2026-12-23 (23:xx KST, local only): `R1 runtime.reference` is now clean too — `site/networks/notary.network.json`
-declares `link_slots.prober` and `site/agent-manifest.json` lists the MCP origin in `allowed_peers`, so the nsDeploy
-reference runtime loads the network. `site/chat.js` now binds a saved key to the provider it was saved for (switching
+declares `link_slots.prober` and the deployed site binds it in `links.json` to the same-site `probe-runner` network, so the nsDeploy
+reference runtime loads the network. (Deployed 2026-12-28: `links.json` `prober` → `https://antjs2109-make.github.io/agent-notary/probe-runner`,
+`peer_policy.allow` / `allowed_peers` → `https://antjs2109-make.github.io`, the placeholder MCP entry dropped; official Stage 1
+`check_site.mjs https://antjs2109-make.github.io/agent-notary/` → **PASS, try 1, 2026-12-28T12:56:05Z**, `verification/conformance-check-20261228.json`.) `site/chat.js` now binds a saved key to the provider it was saved for (switching
 providers drops it from memory instead of sending it to another provider's origin), 149 unit tests (3 new), and the
 LICENSE copyright holder is the project, not a personal name. Re-run after the edits: **PASS** on try 1, 7.0 s.
 
@@ -90,23 +92,21 @@ The seven probes are deterministic and call no model, so `llm.router` stays `nul
 (`site/chat.js`, `site/llm/providers.json`) that runs the published `notary` front agent on the model the visitor
 chooses, with the visitor's own key. The deterministic probes and their receipts still never depend on the model.
 
-### Deployment checklist (the part that needs the public origin)
+### Deployment checklist (done 2026-12-28 — live at https://antjs2109-make.github.io/agent-notary/)
 
-1. Publish `site/` over HTTPS (GitHub Pages, Cloudflare Pages or any static host). Keep `site/.well-known/` and
-   `site/receipts/` public; the host must send `Access-Control-Allow-Origin: *` for the JSON artifacts.
-2. Set `peer_policy.allow` in `site/agent-manifest.json` to the peer origin you actually publish (the demo peer runs on
-   `http://127.0.0.1:8081`). A judge cannot exercise P5/P6 against `https://peer.example`.
-2a. Replace the placeholder hosts: `site/links.json` binds the named reference `prober` to
-   `https://notary.example/probe-runner` — change `notary.example` to the deployed origin (same-site `/probe-runner`).
-   `site/networks/notary.network.json` also carries the placeholder MCP URL `https://mcp.notary.example/mcp`, and
-   `site/agent-manifest.json` `allowed_peers` lists `https://mcp.notary.example` — update both to the deployed MCP
-   origin (or drop the MCP entry if no MCP endpoint is published).
-3. Record the video (< 2 min, you speaking, the site running in a real browser) and upload it public on YouTube.
-3a. Run the official Stage 1 script against the deployed URL and keep the report:
-   `git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web && node agentic-web/conformance/check_site.mjs https://<domain>/` → PASS.
-4. Capture the four screenshots: home, consent dialog with probe progress, receipt plus offline verify, a failing probe
-   (`cors-denied` is the clearest).
-5. Fill the four bracketed fields in the table above, then submit and leave the host up until 2027-01-18.
+1. [x] Publish `site/` over HTTPS (GitHub Pages, `gh-pages` branch = `site/` subtree). `site/.well-known/` and
+   `site/receipts/` are public; GitHub Pages sends `Access-Control-Allow-Origin: *` (verified 200 + header on
+   `/`, `/agent-manifest.json`, `/.well-known/notary-keys.json`, `/links.json`, `/networks/notary.network.json`,
+   `/receipts/good-peer.json`, `/demo/replay.json`). `site/.nojekyll` keeps `.well-known/` served.
+2. [x] `peer_policy.allow` in `site/agent-manifest.json` → `https://antjs2109-make.github.io` (the only origin the
+   static site contacts is its own same-site `probe-runner` network).
+2a. [x] Placeholder hosts replaced: `site/links.json` `prober` → `https://antjs2109-make.github.io/agent-notary/probe-runner`;
+   `allowed_peers` → `https://antjs2109-make.github.io`; the placeholder MCP entry (`https://mcp.notary.example/mcp`) was
+   dropped from `site/networks/notary.network.json` because no MCP endpoint is published on static hosting.
+3. [ ] Record the video (< 2 min, you speaking, the site running in a real browser) and upload it public on YouTube.
+3a. [x] Official Stage 1 script on the deployed URL: `node conformance/check_site.mjs https://antjs2109-make.github.io/agent-notary/` → **PASS, try 1** (2026-12-28T12:56:05Z) → `verification/conformance-check-20261228.json`.
+4. [x] Screenshots 01–06 re-captured for the deployed key (`notary-2027-02`).
+5. [ ] Fill the YouTube field in the table above, then submit on Devpost and leave the host up until 2027-01-18.
 
 ---
 
@@ -161,8 +161,10 @@ history kept in the browser. The receipt can be verified offline against a publi
 WebCrypto in the page or one command on a laptop.
 
 The notary is also an agent site in its own right: it publishes a manifest, two networks, links.json
-and actions.json, exposes two MCP tools (canonical_sha256, validate_json_schema), and can be called
-by another agent's network instead of by a person.
+and actions.json (two registered site actions: save_receipt, copy_badge), and can be called
+by another agent's network instead of by a person. The bundled local server (tools/serve.py) also
+exposes two MCP tools (canonical_sha256, validate_json_schema); the static deployment grounds on the
+site actions and calls only its own origin.
 ```
 
 ### How I built it
@@ -188,7 +190,8 @@ Verification in this repository: 16/16 keyless offline checks passing (`./demo.s
 (84 probe runs, 62 pass, 8 fail, 14 skip, all twelve matching their expected per-probe statuses); a
 live run against a second origin passing 7 of 7 probes; every receipt verifying against the
 published key; byte-identical replays; and the official Stage 1 conformance script
-(`node conformance/check_site.mjs`, 2026-12-23) passing the file check and the scripted page check.
+(`node conformance/check_site.mjs`, 2026-12-28) passing on the live URL
+https://antjs2109-make.github.io/agent-notary/ (try 1, no retry).
 ```
 
 ### Challenges I ran into
@@ -316,7 +319,7 @@ a browser that can run them. What is here, and where:
 | Probe engine | `notary/` (Python 3 stdlib) | implemented, tested |
 | Offline replay of recorded peers | `fixtures/`, `notary/scenario.py` | 12/12 |
 | BYOK router | `site/llm/providers.json`, `site/chat.js`, `llm_router.byok_router` | implemented (7 providers, Otari default; OpenAI-compatible + Anthropic Messages) |
-| Public HTTPS deployment | _[after deployment]_ | pending |
+| Public HTTPS deployment | https://antjs2109-make.github.io/agent-notary/ (GitHub Pages `gh-pages` = `site/`) | **live, 2026-12-28** |
 
 Runtime surface: nothing to build, no `node_modules`, no CDN, no analytics, no cookies. The site is
 static files (manifest, two networks, links, actions, provider list, interface, chat, runtime, styles, two
@@ -375,12 +378,13 @@ Production notes
 
 Reproduce all of it with `./demo.sh` (or `./run_tests.sh`).
 
-| Claim | Command | Result (latest run 2026-12-23) |
+| Claim | Command | Result (latest run 2026-12-28 unless noted) |
 | --- | --- | --- |
-| 16 keyless offline checks | `python3 -m notary.cli evaluate` (or `./demo.sh --eval`) | `EVALUATION PASS` — 16/16 checks in ~7 s (2026-12-23) |
-| 149 unit tests | `python3 -m unittest discover -s tests -t .` | `Ran 149 tests ... OK` (~45–55 s, 2026-12-23) |
-| Official Stage 1 conformance (files + page) | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` | `PASS` on try 1, ~7 s; `page.model` skipped (no key set) (2026-12-23) |
-| Twelve recorded peers, per-probe statuses | `python3 -m notary.cli replay` | `OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.` |
+| 16 keyless offline checks | `python3 -m notary.cli evaluate` (or `./demo.sh --eval`) | `EVALUATION PASS` — 16/16 checks (2026-12-28) |
+| 149 unit tests | `python3 -m unittest discover -s tests -t .` | `Ran 149 tests ... OK` (~42 s, 2026-12-28) |
+| Official Stage 1 conformance (files + page) — live URL | `node conformance/check_site.mjs https://antjs2109-make.github.io/agent-notary/` | `PASS` on try 1, 8.0 s, no retry; `page.model` info (no key set) (2026-12-28, `verification/conformance-check-20261228.json`) |
+| Official Stage 1 conformance — local | `node conformance/check_site.mjs http://127.0.0.1:8090/ --local-site` | `PASS` on try 1 (2026-12-28) |
+| Twelve recorded peers, per-probe statuses | `python3 -m notary.cli replay` | `OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.` (site receipts: `replay --seed-file verification/keys/notary-2027-02.seed --kid notary-2027-02`) |
 | Live check against a second origin | `python3 -m notary.cli run http://127.0.0.1:8081 --network menu --approve` | `verdict: pass (7 pass / 0 fail / 0 skip)` |
 | Receipt verifies offline | `python3 -m notary.cli verify <receipt>` | `verified: http://127.0.0.1:8081 - verdict pass` |
 | Replay is byte-stable | run `replay` twice, compare `verification/replay-report.json` | identical digests and signature bytes |
@@ -406,19 +410,19 @@ offline data).
 
 ## 6. Submission checklist
 
-- [ ] Site served over HTTPS (static host is enough: no server-side runtime is needed for the page).
-- [ ] `curl -I https://<domain>/agent-manifest.json` → `200` + `Access-Control-Allow-Origin`.
-- [ ] Official Stage 1 script passes on the deployed URL: `node conformance/check_site.mjs https://<domain>/` → `PASS`
-      (and, with a `CONFORMANCE_OTARI_API_KEY` set, `page.model` confirms Otari accepts the chat request).
-- [ ] Both networks resolve in the page (`runtime ok`), and one full run reaches a receipt.
-- [ ] `actions.json`, `links.json`, `.well-known/notary-keys.json` reachable on the deployed host.
-- [ ] `python3 -m notary.cli keygen --out site/.well-known --kid notary-2027-02` and re-issue demo
-      receipts, so the deployed site does not sign with the public demo seed.
-- [ ] `verification/keys/*.seed` is not in the repository (`.gitignore` already covers it).
+- [x] Site served over HTTPS: https://antjs2109-make.github.io/agent-notary/ (GitHub Pages, 2026-12-28).
+- [x] `curl -I https://antjs2109-make.github.io/agent-notary/agent-manifest.json` → `200` + `Access-Control-Allow-Origin: *`.
+- [x] Official Stage 1 script passes on the deployed URL: `node conformance/check_site.mjs https://antjs2109-make.github.io/agent-notary/` → `PASS`, try 1, no retry
+      (`page.model` info — no `CONFORMANCE_OTARI_API_KEY` was set).
+- [x] Both networks resolve in the page (`runtime ok`), and one full run reaches a receipt.
+- [x] `actions.json`, `links.json`, `.well-known/notary-keys.json` reachable on the deployed host.
+- [x] `python3 -m notary.cli keygen --out site/.well-known --kid notary-2027-02` and re-issued demo
+      receipts (`replay --seed-file verification/keys/notary-2027-02.seed --kid notary-2027-02`), so the deployed site does not sign with the public demo seed.
+- [x] `verification/keys/*.seed` is not in the repository (`.gitignore` covers it; checked in the pushed tree).
 - [ ] Video ≤ 2:00, public on YouTube, own voice, browser scene included.
-- [ ] Four screenshots attached; English text in every field.
+- [ ] Four screenshots attached; English text in every field. (files ready in `docs/screenshots/`)
 - [ ] Site stays reachable through 2027-01-18 17:00 PT (judging ends a week after the deadline).
-- [ ] Nothing in the copy claims a deployment, a user or a metric that does not exist yet.
+- [x] Nothing in the copy claims a deployment, a user or a metric that does not exist yet.
 
 ---
 
@@ -434,12 +438,15 @@ offline data).
   anywhere in the repository.
 * **CORS refusals are reported, not worked around.** A browser cannot probe across a refusing origin;
   the receipt says `skip` with the reason.
-* **The demo signing key is public.** It is derived from a fixed string so replays are reproducible.
-  A deployment must use `keygen`.
+* **Signing key.** The deployed site publishes receipts signed with a real Ed25519 key generated by
+  `keygen` (`notary-2027-02`); its seed stays in `verification/keys/` (git-ignored, never served).
+  The offline `replay` default still uses the fixed public demo seed (`notary-2027-01`) so a clone
+  reproduces byte-identical receipts on any machine.
 * **P5 needs an invocation endpoint on the peer.** The minimum profile does not require one, so a
   browser-only peer gets `skip` rather than a guessed pass.
-* **Not deployed.** No public URL exists yet; the deployment of the static site is the only remaining
-  engineering step, and the checklist in §6 is written for exactly that.
+* **Deployed 2026-12-28** at https://antjs2109-make.github.io/agent-notary/ (GitHub Pages); keep it up
+  through 2027-01-18 17:00 PT. The only remaining user step is the ≤ 2:00 video (own voice) and the
+  Devpost submit.
 
 ---
 

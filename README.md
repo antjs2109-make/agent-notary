@@ -15,6 +15,9 @@ self-check before deploying, and a calling agent can gate on `verdict == "pass"`
 This repository is the working prototype: a dependency-free Python probe engine, a static agent site (manifest,
 networks, runtime, interface, actions), recorded peers for an offline replay, and a test suite.
 
+**Live site:** https://antjs2109-make.github.io/agent-notary/ · **Source:** https://github.com/antjs2109-make/agent-notary
+(official Stage 1 `check_site.mjs` on the live URL: PASS, try 1, 2026-12-28 — `verification/conformance-check-20261228.json`).
+
 ---
 
 ## Run in 30 seconds (no API key, no network)
@@ -25,14 +28,14 @@ python3 -m unittest discover -s tests -t .    # 2) full unit + integration suite
 ./demo.sh                                     # 3) full local demo: tests + replay + two origins + live 7/7 + browser page
 ```
 
-**Test results (2026-12-23, this checkout):**
+**Test results (2026-12-28, this checkout; deployed at https://antjs2109-make.github.io/agent-notary/):**
 
 | Command | Result |
 | --- | --- |
-| `./demo.sh --eval` (`python3 -m notary.cli evaluate`) | **16/16 checks PASS** in ~7 s · 12/12 scenarios · 84 probe checks (62 pass / 8 fail / 14 skip) · `EVALUATION PASS` |
-| `python3 -m unittest discover -s tests -t .` | **Ran 149 tests … OK** (~45–55 s, includes the OpenSSL Ed25519 cross-check) |
-| official Stage 1 conformance (files + page) | `node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site` → **PASS** on try 1 (~7 s), `page.model` skipped (no key set) |
-| `python3 -m notary.cli replay` | **OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.** |
+| `./demo.sh --eval` (`python3 -m notary.cli evaluate`) | **16/16 checks PASS** · 12/12 scenarios · 84 probe checks (62 pass / 8 fail / 14 skip) · `EVALUATION PASS` |
+| `python3 -m unittest discover -s tests -t .` | **Ran 149 tests … OK** (~42 s, includes the OpenSSL Ed25519 cross-check) |
+| official Stage 1 conformance (files + page) — live URL | `node conformance/check_site.mjs https://antjs2109-make.github.io/agent-notary/` → **PASS** on try 1 (8.0 s, no retry), `page.model` info (no key set) — `verification/conformance-check-20261228.json` |
+| `python3 -m notary.cli replay` | **OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.** (deployed receipts: `--seed-file verification/keys/notary-2027-02.seed --kid notary-2027-02`) |
 | `python3 -m notary.cli run http://127.0.0.1:8081 --network menu --approve` | **verdict: pass (7 pass / 0 fail / 0 skip)** against the bundled demo peer |
 | secret / personal-data scan | 0 secrets · 0 personal data in the repository |
 
@@ -56,7 +59,7 @@ budget, consent-before-contact, expiry, tamper detection and the caller gate. Se
 | MCP baseline tools `canonical_sha256`, `validate_json_schema` | Implemented for local runs in `tools/serve.py`; a deployed host needs a real endpoint |
 | Deterministic multi-agent workflow with digests and budget | Implemented (`notary/workflow.py`) |
 | BYOK chat: model-driven conversational loop over the published `notary` front agent | Implemented (`site/chat.js`, `site/llm/providers.json`, `llm_router.byok_router`) — OpenAI-compatible + Anthropic Messages; the visitor's key stays in the tab and goes only to the chosen provider's origin |
-| Public HTTPS deployment, demo video, screenshots | **Not yet.** Needed for submission; see `DEVPOST_SUBMISSION.md` §6 (deployment checklist) |
+| Public HTTPS deployment | **Live:** https://antjs2109-make.github.io/agent-notary/ (GitHub Pages, `gh-pages` = `site/`, 2026-12-28); demo video still to record |
 
 The receipt never depends on the model. It reports what the prober observed, which is why the same checks can be
 replayed offline byte for byte.
@@ -229,19 +232,20 @@ python3 tools/serve.py --root site --port 8080 &        # site on :8080
 CHROME=/path/to/chrome node agentic-web/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site --json
 ```
 
-Result on 2026-12-23: **PASS** on try 1 in ~7 s (file check 26 checks + page check: `P1 page.runs` — 5 model
-requests to api.otari.ai carrying `notary`'s instructions, the scripted model's tool call ran; `P3 page.grounded` —
+Result on 2026-12-28: **PASS** on try 1 in 8.0 s against the live URL (`https://antjs2109-make.github.io/agent-notary/`,
+no retry, no warnings; the local loopback run also passes). The page check: `P1 page.runs` — model
+requests carrying `notary`'s instructions, the scripted model's tool call ran; `P3 page.grounded` —
 `copy_badge` called and its result came back; `P6 page.key` — the key went only to the model router; `M4
-manifest.router` — BYOK router). The only remaining warning is `S2 site.https` (loopback HTTP is fine for local
-testing; the deployed site must be HTTPS). `R1 runtime.reference` is also clean: the network declares `prober` in
-`link_slots` and the manifest lists the MCP server origin in `allowed_peers`. `page.model` is skipped without
+manifest.router` — BYOK router. `R1 runtime.reference` is clean: the network declares `prober` in
+`link_slots` and `links.json` binds it to `https://antjs2109-make.github.io/agent-notary/probe-runner`.
+`page.model` is info without
 a `CONFORMANCE_OTARI_API_KEY`; with one set it makes one real request to Otari with model `alibaba/qwen3.8-flash`.
 
 ---
 
 ## 5. Verification results
 
-All figures below come from the commands in §4 on this checkout (2026-12-23).
+All figures below come from the commands in §4 on this checkout (2026-12-28).
 
 **Keyless offline evaluation: 16/16 checks pass in ~7 s** (`python3 -m notary.cli evaluate` or `./demo.sh --eval`).
 The checks are the published site artifacts (A1-A7: manifest, both networks and their named links, links.json,
@@ -301,7 +305,7 @@ and a signature from this implementation verifies with `openssl pkeyutl -verify`
   "issued_at": "2027-01-05T12:00:00Z",
   "expires_at": "2027-01-06T12:00:00Z",
   "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
-  "sig": { "alg": "Ed25519", "kid": "notary-2027-01", "value": "base64url…" }
+  "sig": { "alg": "Ed25519", "kid": "notary-2027-02", "value": "base64url…" }
 }
 ```
 
