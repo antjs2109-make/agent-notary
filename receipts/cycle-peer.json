@@ -178,7 +178,7 @@
   "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
   "sig": {
     "alg": "Ed25519",
-    "kid": "notary-2027-01",
-    "value": "RKKWZh6GCkM9-wYilg6hILCMhQHu_MOoRh79RvVwjQm_2KoClvTY9Q_7Ej5g9_F1iHlMSSGHTEAdyuv56xtJBg"
+    "kid": "notary-2027-02",
+    "value": "RSW3C291riBPgyMNSx6B0wZwHKvlSzc_QdtpeVfHsTO59SGo3Gt_NZsRpbJvW1J23UDOMCDRom-d0394lFYzCA"
   }
 }

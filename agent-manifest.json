@@ -30,12 +30,11 @@
   },
   "peer_policy": {
     "allow": [
-      "https://peer.example",
-      "https://little-oven.example"
+      "https://antjs2109-make.github.io"
     ]
   },
   "allowed_peers": [
-    "https://mcp.notary.example"
+    "https://antjs2109-make.github.io"
   ],
   "actions": {
     "file": "actions.json",

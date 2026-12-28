@@ -3,20 +3,20 @@
   "spec": "worldwide-agentic-web-mvp/0.3",
   "version": "0.4.0",
   "generated_at": "2027-01-05T12:00:00Z",
-  "kid": "notary-2027-01",
+  "kid": "notary-2027-02",
   "keys": {
     "version": 1,
     "issuer": "agent-notary/1.0",
     "keys": [
       {
-        "kid": "notary-2027-01",
+        "kid": "notary-2027-02",
         "alg": "Ed25519",
-        "public_key": "LnLmW84F-vkw4qJBwVqMYrqvvfoLOAAD2a80YvQby48",
+        "public_key": "ekYNgMK2m2_pC7REgbPknvvdubc0VDUWb_qKa6Khxvo",
         "created": "2027-01-05T12:00:00Z",
         "jwk": {
           "kty": "OKP",
           "crv": "Ed25519",
-          "x": "LnLmW84F-vkw4qJBwVqMYrqvvfoLOAAD2a80YvQby48"
+          "x": "ekYNgMK2m2_pC7REgbPknvvdubc0VDUWb_qKa6Khxvo"
         }
       }
     ]
@@ -421,8 +421,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "Q9CPm1YGB7YGqbwrUmbIKZh7057IMGr9_v7A7U2lHK_7X6M1qcX9Bd709-x4iEUhHNlVto7h42kQ-T9s800HBg"
+          "kid": "notary-2027-02",
+          "value": "OffF8vYrZeip-0VKXcZ_gyBmPIf_z9rzA2VE4ShoRO9H0jit_OLfFCQ97r3la_ytuwvO15azk0sS3-8sNOgkCQ"
         }
       },
       "trace": [
@@ -521,8 +521,8 @@
             "receipt_sha256": "ef0a1ee99f832137c261f4a17a82cc4be872809103f2d08b0fef6069806b47b1"
           },
           "output": {
-            "receipt_sha256": "bf0bc2c6102f54f0abc5d62d3b651847bd8208e169f909c9129bb36ddf0332c6",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "34cf2c06391471821c8ff1309ff1553e8a2b9edec994787b3be54aa3cb2d7ec6",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400785
         }
@@ -903,8 +903,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "9G0jz4n555kXki5SMz8JnpEVMEHvV5lMIHAWdvPRX1wRccYjeOa6W_4k5MMIdX2lPjisUJ-T_3vnDAnS_FbMCg"
+          "kid": "notary-2027-02",
+          "value": "JH8A-HGGVV49gBY5_Zp0YQV6IuyDvCUqCqT0blkAlbJWqq3EuQm0rRjXOOzWPMA5hcxzxakTPmtaZ9Fr0gNTDA"
         }
       },
       "trace": [
@@ -1003,8 +1003,8 @@
             "receipt_sha256": "98a240b728c80e9f22b3e872993438fe97636de379fb74b125e1223c01bc0fb4"
           },
           "output": {
-            "receipt_sha256": "21acccace46281a27b31edc7eb65eae3c10edcc29bfc957bfb388249f54a4260",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "b7842d0fe440e01ba1cceb1c81084b855aa61907b9b9f423795017dd9746a3b3",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400030
         }
@@ -1389,8 +1389,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "O8hUE8cP6xQAvNuJiSxlNakLX_ac_-vVp1ao8A0xHJZdk1VQ-bBmb2UiPeWzZEc29qg4G0h80MOmvZmDb1EZCg"
+          "kid": "notary-2027-02",
+          "value": "S1fpzlwRB0EX3-cZcL-Vc3Kd32FS49GF-XLg7DLd-vb9fgOu0R3LPjHVyH4dBbLa9Su24vD2oUB9P0IRHdopBA"
         }
       },
       "trace": [
@@ -1489,8 +1489,8 @@
             "receipt_sha256": "7b2336d841bfa9fd33e8d514e5e30c9ee1a0fd9b38e1ae0679575c866473d048"
           },
           "output": {
-            "receipt_sha256": "0d1fa9e1cd580cd5df23a93abea6650da3f50778650f67c1c266a208a215ff65",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "d44a355f528fec1fd4b801ed0f474ec3ff232b5b4fbc3427cdcd045c8d5097e3",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400235
         }
@@ -1889,8 +1889,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "BgWPLh9O_lpn6_J7afUs8h4U06mkA5GbmGJWs-mjJvzLwD3M9ra0_HJUkKg2KVuSPv5uey-_PKGc_WeFolMpDg"
+          "kid": "notary-2027-02",
+          "value": "iW-bydOBYPmme5Cqo54qw0dmJdUWXOY8vlws7etUP0KYbNsj0O7q2m3vBVO7kerZsJUWwI-fDwkKnAGUBGzzCQ"
         }
       },
       "trace": [
@@ -1989,8 +1989,8 @@
             "receipt_sha256": "a91ed0a0dcdfae5d2372113ace6076251240d43e54a91e0cc70e01882fd15009"
           },
           "output": {
-            "receipt_sha256": "17e706e7fe5508dd17ebbd3a4e86dfd232b89207db35799394f8e1fde85b732b",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "296ac4c23039345d743f116564cbebb06ce5e460299d378cc86335a18070c116",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150425265
         }
@@ -2419,8 +2419,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "s6sdBxkUNJfie8vISxR-KcjVqTO1KRJhW0QpnyuJ67P52Y4ApvPOdf6VoBU0Sa33F_GKmKYzD7O2i5ILHwtmAw"
+          "kid": "notary-2027-02",
+          "value": "q6c5t252tsUfZ9mWZYb8hn9xhxGmiUgKuWSC3K3N4l7pBX9_6A4pARAumlet_Skf6wx2eWoC1IrzUQq7kFGyCw"
         }
       },
       "trace": [
@@ -2519,8 +2519,8 @@
             "receipt_sha256": "372352dcfa6ee7b92c4d5d573f7f1253afb1e7b82938f3bd92fa345749c0ee25"
           },
           "output": {
-            "receipt_sha256": "1584aaa88048f6c3b75a4921e57ba301ff52a948b21c257be236cafa2a4133d7",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "2c728c83cf92f887c6bb0d18a2db4243c6cce3b4d832ce3ae93865ac1b8170a7",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400625
         }
@@ -2961,8 +2961,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "LFgedTU48bYxW43lL_wWKiUuPoavhB0bb-Uk1VuxSScRh23AuQEmUDHT5oKjCHg46V-DGQTXJcD68YnL0KCQBQ"
+          "kid": "notary-2027-02",
+          "value": "X8lkRRva8dMnZOU9VSa2YjkqtRk-uPw6yEGvV6T5oEsjJd-rrvk--ZnaDvXiCk2pecaPElgLeIuu4FnMqPvxAg"
         }
       },
       "trace": [
@@ -3061,8 +3061,8 @@
             "receipt_sha256": "c2e0efef3e552cc346b72f118ad4a75c232da92bcd8d91dd1349681d88883584"
           },
           "output": {
-            "receipt_sha256": "7de65d072a9e36d01a603d0f257f246e2e5ca3c9b9500f1fe970e4f3579c3629",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "26be32d5c17d32b7f37001ed978aec2d4d6703a0077e23a87e150dc7f30e4354",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400665
         }
@@ -3503,8 +3503,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "-Ie03AI0O1SsF3UpWPV36YgQcNmlykjoXtfC0XwnEsVnWINPiSIa8dV1nJmGi947qtNjRa9vVUa7V4nNJ-2RBQ"
+          "kid": "notary-2027-02",
+          "value": "R4jwig8ubDXx7F-RfmRPCQADtl7oq6kc7xLjrIZrwGVkCUTHHP9IFOzpT1AxS2Q4fePtLtBk8x6_72S5Pt0wAA"
         }
       },
       "trace": [
@@ -3603,8 +3603,8 @@
             "receipt_sha256": "5926a2c974b7b3e05f1a75207ea053b551c1b23f7ac35c393fe89bae2842f469"
           },
           "output": {
-            "receipt_sha256": "c54ea9f2d60b83bc50c880e4d2cf81a3725e7d0d2f1c4354562b12e6a98f9224",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "8773807fb80a56baef869a56735748b773e07f4f626af39e9f559ab80faee853",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400700
         }
@@ -4045,8 +4045,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "4wZokMkoPgZL2nz0k4PAH8BXELuxbzoRwXfqVFQr2vuEufdgYR2HFDygrB_3FOqiLaskCKShx7Om4fPyw5r2Aw"
+          "kid": "notary-2027-02",
+          "value": "EICwhZ8ZC2dr6qpiAogzAm_3u5AdR_p4qw5x_QWBu-dY35dnJKYSch9VnzzAy9sZJgDR0lW_1yEVDJKZQxInBg"
         }
       },
       "trace": [
@@ -4145,8 +4145,8 @@
             "receipt_sha256": "afb01f393aa409d5324e5784cd8a4395f1be021d47c2cd8f6dfd62ff39f89515"
           },
           "output": {
-            "receipt_sha256": "997fd0347e35dfcd6271ff581c7d29951f91ab865f92fa335d346f76246c7202",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "afe2efcb55e28002aaa5e0e3e7666706ed10ae8e0806eb9687c2af9305fc8ac1",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400680
         }
@@ -4585,8 +4585,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "Jt_kds6GGUoQzTYqbrVnu6CdJmTm4o2kK4WvBNM4WHwHYFbbPlDX6UxUEMxcYIzKk1o1RkOjjBhUHZe-rJQbBA"
+          "kid": "notary-2027-02",
+          "value": "p0_2ZpkScGnbnJn4Sqo68ZAZDcS2l1n5IhDbTgNsQ3NpKLg_sPuGeEpS6uzQdxsTnUMpq9D2Cuom2SLtbtdLCw"
         }
       },
       "trace": [
@@ -4685,8 +4685,8 @@
             "receipt_sha256": "3e1bd3b0f3a6d985090ce59c8163f7d14dab5eda4f8dc4e4575c7ec0c57b7561"
           },
           "output": {
-            "receipt_sha256": "ac716e3d23cc40c683dc9362113ec86f98666fa1bbb8ef742b07c6bc974c91c0",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "8c2fb01c328b96a5bdf2b875e32d82504e441dec8b18211a1f1027ccf41047c5",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400680
         }
@@ -5107,8 +5107,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "RKKWZh6GCkM9-wYilg6hILCMhQHu_MOoRh79RvVwjQm_2KoClvTY9Q_7Ej5g9_F1iHlMSSGHTEAdyuv56xtJBg"
+          "kid": "notary-2027-02",
+          "value": "RSW3C291riBPgyMNSx6B0wZwHKvlSzc_QdtpeVfHsTO59SGo3Gt_NZsRpbJvW1J23UDOMCDRom-d0394lFYzCA"
         }
       },
       "trace": [
@@ -5207,8 +5207,8 @@
             "receipt_sha256": "83e800522ef38ebbc07aef15d91678a5d248d38dcd28f6f21f904d7c4960f263"
           },
           "output": {
-            "receipt_sha256": "7162893d5d832a73407239c4b4a72147846817d47cc8897885914a7c537f7927",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "24f5d46487397b105db932fd51e9699a296974550628f39c7af4f4ca7ff3f83d",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400205
         }
@@ -5847,8 +5847,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "iBmpV8tR_w_mNwIEgvIRf1JT-9d4IAMjS7xN9zns27tqXRwEPuYXKlLUUgd072Dt4UZDn_fVfInKZPanl_LeDQ"
+          "kid": "notary-2027-02",
+          "value": "-a-6-8p-biyssDurJ0Gdx6GDafI3Uf2jPtpKDz08X-nCjSHMvQdfCx00JA4Td-94NJULSeXdSj87Jhyg7X-HBw"
         }
       },
       "trace": [
@@ -5947,8 +5947,8 @@
             "receipt_sha256": "41fc737e6f9dfa6f940712e0eef138008754b414064df3b1255dd800d82fc27b"
           },
           "output": {
-            "receipt_sha256": "489d1000f0c5edb7d8371e35c65975dbbd0ed90bcf1ae9adbb536a401f2a3cda",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "4e3fd587000e25ee572227b40ce597a18283983648e477b0fd28f95f8d7807b0",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150401230
         }
@@ -6371,8 +6371,8 @@
         "limitation": "This receipt states that Notary ran these checks on this subject at this time. It is not a security guarantee or an endorsement.",
         "sig": {
           "alg": "Ed25519",
-          "kid": "notary-2027-01",
-          "value": "azglmSj_XUSE6OnZVG-HeO8X-6-U1DT_NZubAoR-K_h93gW10MRYtjFyoPOxyL0MqlvmULIUMcWr_3B9HFVjCw"
+          "kid": "notary-2027-02",
+          "value": "adegrZxFInc832pFGCxxdH_LW-frj-pSMSA_zZjUN4WjAt1cs-8hB5Fue8y1-KJw22WNGUVhDHJXy6mzETBeBg"
         }
       },
       "trace": [
@@ -6471,8 +6471,8 @@
             "receipt_sha256": "83d9a12efe2f805effcfd74a60825715a5404b1197d4cb843ea66d3b28ba6eda"
           },
           "output": {
-            "receipt_sha256": "dc50470f701e2bd8f8897d1e6814b621bcfb9a80bb1405630be347a516e8283d",
-            "kid": "notary-2027-01"
+            "receipt_sha256": "75bd6f6a99b3295e2d099958640acc92615b56efd797612b327d420ac76799c8",
+            "kid": "notary-2027-02"
           },
           "at_ms": 1799150400480
         }
