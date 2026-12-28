@@ -186,7 +186,7 @@ def report_markdown(report: dict) -> str:
         f"- Spec: `{report['spec']}`",
         f"- Issuer: `{report['issuer']}`",
         f"- Generated (fixed clock): {report['generated_at']}",
-        f"- Signing key: `{report['kid']}` (public demo key)",
+        f"- Signing key: `{report['kid']}` ({'public demo key' if report['kid'] == KID else 'deployment key generated with keygen; seed kept out of the repository'})",
         "",
         "| Scenario | Verdict | P1 | P2 | P3 | P4 | P5 | P6 | P7 | Match |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",

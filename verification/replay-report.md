@@ -3,7 +3,7 @@
 - Spec: `worldwide-agentic-web-mvp/0.3`
 - Issuer: `agent-notary/1.0`
 - Generated (fixed clock): 2027-01-05T12:00:00Z
-- Signing key: `notary-2027-01` (public demo key)
+- Signing key: `notary-2027-02` (deployment key generated with keygen; seed kept out of the repository)
 
 | Scenario | Verdict | P1 | P2 | P3 | P4 | P5 | P6 | P7 | Match |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

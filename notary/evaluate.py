@@ -277,11 +277,28 @@ def _artifact_checks(site: Path, scenario_ids: list[str]) -> list[EvalCheck]:
 # ---------------------------------------------------------------------------
 # B. replay, receipts and gate
 # ---------------------------------------------------------------------------
-def _replay_checks(report: dict, replay_again: bool = True) -> list[EvalCheck]:
+def _replay_checks(report: dict, replay_again: bool = True, site: Path | None = None) -> list[EvalCheck]:
     checks: list[EvalCheck] = []
     totals = report["totals"]
     scenarios = report["scenarios"]
+    # The published site may sign with its own key (keygen) rather than the demo seed,
+    # so the receipt checks read the key document and receipts the site serves.
     keys = report["keys"]
+    if site is not None:
+        try:
+            keys = _load(site / ".well-known" / "notary-keys.json")
+        except Exception:  # a missing key document fails A5; the replay key keeps the receipt checks readable
+            keys = report["keys"]
+    key_source = "site/.well-known/notary-keys.json" if site is not None else "the replay key document"
+
+    def published_receipt(item: dict) -> dict:
+        if site is None:
+            return item["receipt"]
+        try:
+            return _load(site / "receipts" / f"{item['id']}.json")
+        except Exception:  # a missing receipt file fails A6; verify the replay's copy instead
+            return item["receipt"]
+
     by_id = {scenario["id"]: scenario for scenario in scenarios}
 
     replay_ok = (
@@ -310,13 +327,13 @@ def _replay_checks(report: dict, replay_again: bool = True) -> list[EvalCheck]:
 
     verify_failures: list[str] = []
     for scenario in scenarios:
-        result = verify_receipt(scenario["receipt"], keys, now_ms=ISSUED_MS + HOUR_MS)
+        result = verify_receipt(published_receipt(scenario), keys, now_ms=ISSUED_MS + HOUR_MS)
         if not result["ok"] or result.get("expired"):
             verify_failures.append(f"{scenario['id']}: {result['reason']}")
     checks.append(EvalCheck(
         "C1", "receipt", "every receipt verifies offline against the published Ed25519 key",
         not verify_failures,
-        "12/12 receipts verified at issued+1h against site/.well-known/notary-keys.json"
+        f"12/12 receipts verified at issued+1h against {key_source}"
         if not verify_failures else "; ".join(verify_failures),
     ))
 
@@ -328,15 +345,16 @@ def _replay_checks(report: dict, replay_again: bool = True) -> list[EvalCheck]:
     if good is None or browser_only is None or cors_denied is None:
         gate_problems.append("scenarios missing: good-peer, browser-only, cors-denied")
     else:
-        expired = verify_receipt(good["receipt"], keys, now_ms=ISSUED_MS + 25 * HOUR_MS)
+        good_receipt = published_receipt(good)
+        expired = verify_receipt(good_receipt, keys, now_ms=ISSUED_MS + 25 * HOUR_MS)
         expired_ok = bool(expired["ok"]) and bool(expired.get("expired"))
         if not expired_ok:
             gate_problems.append("a 25-hour-old receipt was not reported expired")
-        if not _gate_accepts(good["receipt"], keys, ISSUED_MS + HOUR_MS):
+        if not _gate_accepts(good_receipt, keys, ISSUED_MS + HOUR_MS):
             gate_problems.append("gate refused a fresh pass receipt")
-        if _gate_accepts(browser_only["receipt"], keys, ISSUED_MS + HOUR_MS):
+        if _gate_accepts(published_receipt(browser_only), keys, ISSUED_MS + HOUR_MS):
             gate_problems.append("gate accepted pass_with_skips")
-        if _gate_accepts(cors_denied["receipt"], keys, ISSUED_MS + HOUR_MS):
+        if _gate_accepts(published_receipt(cors_denied), keys, ISSUED_MS + HOUR_MS):
             gate_problems.append("gate accepted a failing receipt")
     checks.append(EvalCheck(
         "C2", "receipt", "receipts expire after 24 h and the gate accepts only a fresh verdict==pass",
@@ -349,7 +367,7 @@ def _replay_checks(report: dict, replay_again: bool = True) -> list[EvalCheck]:
     if good is None:
         tamper_problems.append("good-peer scenario missing")
     else:
-        tampered = copy.deepcopy(good["receipt"])
+        tampered = copy.deepcopy(published_receipt(good))
         tampered["subject"]["base"] = "https://evil.example"
         result = verify_receipt(tampered, keys, check_expiry=False)
         if result["ok"] or not str(result["reason"]).startswith("bad_signature"):
@@ -498,7 +516,7 @@ def evaluate_offline(
 
     checks: list[EvalCheck] = []
     checks.extend(_artifact_checks(site, scenario_ids))
-    checks.extend(_replay_checks(report, replay_again=replay_again))
+    checks.extend(_replay_checks(report, replay_again=replay_again, site=site))
     checks.extend(_orchestration_checks(report, fixtures))
 
     failed = [check for check in checks if not check.ok]

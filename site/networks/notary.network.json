@@ -33,11 +33,7 @@
       },
       "instructions": "Ask for the peer base URL and network name. Before any contact with another origin, state the origin, the purpose and the fields to be sent, and require approval. Then delegate to prober. Never describe a check as passed unless the prober returned status=pass, and never describe a skipped check as passed.",
       "tools": [
-        "prober",
-        {
-          "url": "https://mcp.notary.example/mcp",
-          "tools": ["validate_json_schema", "canonical_sha256"]
-        }
+        "prober"
       ]
     }
   ]

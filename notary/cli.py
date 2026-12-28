@@ -21,7 +21,7 @@ from . import ISSUER, SPEC, __version__
 from .budget import Limits
 from .consent import ConsentRequest
 from .evaluate import evaluate_offline, render_report
-from .receipt import b64url_encode, keys_document, ms_from_iso, verify_receipt
+from .receipt import b64url_decode, b64url_encode, keys_document, ms_from_iso, verify_receipt
 from .scenario import (
     DEMO_SEED,
     ISSUED_MS,
@@ -69,9 +69,21 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 def cmd_replay(args: argparse.Namespace) -> int:
     out = Path(args.out)
     site = Path(args.site)
+    seed = DEMO_SEED
+    kid = args.kid or KID
+    if args.seed_file:
+        if not args.kid:
+            print("error: --seed-file needs --kid (the key id keygen published for this seed)", file=sys.stderr)
+            return 2
+        seed = b64url_decode(Path(args.seed_file).read_text(encoding="utf-8").strip())
+        if len(seed) != 32:
+            print(f"error: {args.seed_file} is not a 32-byte Ed25519 seed", file=sys.stderr)
+            return 2
     report = replay_all(
         fixtures_root=Path(args.fixtures),
         scenarios_path=Path(args.scenarios) if args.scenarios else Path(args.fixtures) / "scenarios.json",
+        seed=seed,
+        kid=kid,
         issued_ms=ISSUED_MS,
     )
     totals = report["totals"]
@@ -82,7 +94,7 @@ def cmd_replay(args: argparse.Namespace) -> int:
         _dump(site / ".well-known" / "notary-keys.json", report["keys"])
         _write(
             out / "keys" / f"{report['kid']}.seed",
-            b64url_encode(DEMO_SEED) + "\n",
+            b64url_encode(seed) + "\n",
         )
         _write(out / "keys" / "README.txt", SEED_README)
         if args.badge:
@@ -131,15 +143,19 @@ def _print_table(report: dict) -> None:
         print(f"{scenario['id']:<20} {scenario['actual']['verdict']:<17} {cells} {'yes' if scenario['ok'] else 'NO'}")
 
 
-SEED_README = """This folder holds the PRIVATE seed of the demo signing key.
+SEED_README = """This folder holds PRIVATE signing seeds. It is git-ignored: never commit or serve it.
 
-It is generated from a fixed, public string on purpose: the offline replay must
-produce identical receipts on every machine, and the demo key protects nothing.
-Before deploying a real notary, generate a fresh key with
+notary-2027-01.seed is the demo seed: derived from a fixed, public string on purpose,
+so the offline replay produces identical receipts on every machine. The demo key
+protects nothing.
 
-    python3 -m notary.cli keygen --out site/.well-known
+notary-2027-02.seed is the deployment key generated with
 
-and keep the new seed out of the repository.
+    python3 -m notary.cli keygen --out site/.well-known --kid notary-2027-02
+
+(its seed was moved here out of the served folder). Re-issue the published receipts with
+
+    python3 -m notary.cli replay --seed-file verification/keys/notary-2027-02.seed --kid notary-2027-02
 """
 
 
@@ -269,6 +285,8 @@ def build_parser() -> argparse.ArgumentParser:
     replay.add_argument("--out", default=str(ROOT / "verification"))
     replay.add_argument("--site", default=str(ROOT / "site"))
     replay.add_argument("--no-write", action="store_true", help="print the table only")
+    replay.add_argument("--seed-file", default=None, help="base64url Ed25519 seed (from keygen) to sign with instead of the public demo seed")
+    replay.add_argument("--kid", default=None, help="key id published for --seed-file (default: the public demo key id)")
     replay.add_argument("--badge", action="store_true", default=True, help=argparse.SUPPRESS)
     replay.set_defaults(func=cmd_replay)
 

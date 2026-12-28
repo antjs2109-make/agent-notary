@@ -3,14 +3,14 @@
   "issuer": "agent-notary/1.0",
   "keys": [
     {
-      "kid": "notary-2027-01",
+      "kid": "notary-2027-02",
       "alg": "Ed25519",
-      "public_key": "LnLmW84F-vkw4qJBwVqMYrqvvfoLOAAD2a80YvQby48",
+      "public_key": "ekYNgMK2m2_pC7REgbPknvvdubc0VDUWb_qKa6Khxvo",
       "created": "2027-01-05T12:00:00Z",
       "jwk": {
         "kty": "OKP",
         "crv": "Ed25519",
-        "x": "LnLmW84F-vkw4qJBwVqMYrqvvfoLOAAD2a80YvQby48"
+        "x": "ekYNgMK2m2_pC7REgbPknvvdubc0VDUWb_qKa6Khxvo"
       }
     }
   ]
