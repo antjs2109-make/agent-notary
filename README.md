@@ -35,7 +35,7 @@ python3 -m unittest discover -s tests -t .    # 2) full unit + integration suite
 | `./demo.sh --eval` (`python3 -m notary.cli evaluate`) | **16/16 checks PASS** · 12/12 scenarios · 84 probe checks (62 pass / 8 fail / 14 skip) · `EVALUATION PASS` |
 | `python3 -m unittest discover -s tests -t .` | **Ran 149 tests … OK** (~42 s, includes the OpenSSL Ed25519 cross-check) |
 | official Stage 1 conformance (files + page) — live URL | `node conformance/check_site.mjs https://antjs2109-make.github.io/agent-notary/` → **PASS** on try 1 (8.0 s, no retry), `page.model` info (no key set) — `verification/conformance-check-20261228.json` |
-| `python3 -m notary.cli replay` | **OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.** (deployed receipts: `--seed-file verification/keys/notary-2027-02.seed --kid notary-2027-02`) |
+| `python3 -m notary.cli replay` | **OK: 12/12 scenarios matched. 62 pass / 8 fail / 14 skip.** (deployed receipts: `--seed-file verification/keys/notary-2027-02.seed` (local gitignored seed; omit flag to verify with built-in replay) `--kid notary-2027-02`) |
 | `python3 -m notary.cli run http://127.0.0.1:8081 --network menu --approve` | **verdict: pass (7 pass / 0 fail / 0 skip)** against the bundled demo peer |
 | secret / personal-data scan | 0 secrets · 0 personal data in the repository |
 
